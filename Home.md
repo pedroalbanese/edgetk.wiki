@@ -1,4 +1,4 @@
-# edgetk Wiki
+# EDGE Toolkit Wiki
 
 ## Home
 
