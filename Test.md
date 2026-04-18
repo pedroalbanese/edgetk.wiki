@@ -10,9 +10,11 @@
 
 § 2º The cryptographic primitives are organized according to the following structural axes:
 
-I - the key model, distinguishing symmetric and asymmetric cryptography;  
-II - the reversibility of operations, indicating whether original data can be recovered;  
-III - the security objective, including confidentiality, integrity, authentication, and key agreement.
+<ol type="I">
+  <li>the key model, distinguishing symmetric and asymmetric cryptography;</li>
+  <li>the reversibility of operations, indicating whether original data can be recovered;</li>
+  <li>the security objective, including confidentiality, integrity, authentication, and key agreement.</li>
+</ol>
 
 § 3º This structure is intended to reduce misuse and improve the correctness of cryptographic implementations.
 
@@ -36,20 +38,26 @@ III - the security objective, including confidentiality, integrity, authenticati
 
 § 2º Modern bulk encryption schemes are implemented using Authenticated Encryption with Associated Data (AEAD), which provides:
 
-I - confidentiality, ensuring that plaintext remains hidden;  
-II - integrity, ensuring that unauthorized modifications are detectable;  
-III - authenticity, ensuring that ciphertext originates from a holder of the secret key.
+<ol type="I">
+  <li>confidentiality, ensuring that plaintext remains hidden;</li>
+  <li>integrity, ensuring that unauthorized modifications are detectable;</li>
+  <li>authenticity, ensuring that ciphertext originates from a holder of the secret key.</li>
+</ol>
 
 § 3º The following constructions are commonly used:
 
-I - AES-GCM, based on the Advanced Encryption Standard in Galois/Counter Mode;  
-II - ChaCha20-Poly1305, a stream cipher combined with a message authentication code.
+<ol type="I">
+  <li>AES-GCM, based on the Advanced Encryption Standard in Galois/Counter Mode;</li>
+  <li>ChaCha20-Poly1305, a stream cipher combined with a message authentication code.</li>
+</ol>
 
 § 4º The secure use of bulk encryption depends on the following requirements:
 
-I - uniqueness of nonces or initialization vectors;  
-II - proper key lifecycle management, including generation, storage, and rotation;  
-III - correct use of authenticated encryption modes.
+<ol type="I">
+  <li>uniqueness of nonces or initialization vectors;</li>
+  <li>proper key lifecycle management, including generation, storage, and rotation;</li>
+  <li>correct use of authenticated encryption modes.</li>
+</ol>
 
 ---
 
@@ -59,9 +67,11 @@ III - correct use of authenticated encryption modes.
 
 § 1º A cryptographic hash function must satisfy the following properties:
 
-I - preimage resistance;  
-II - second-preimage resistance;  
-III - collision resistance.
+<ol type="I">
+  <li>preimage resistance;</li>
+  <li>second-preimage resistance;</li>
+  <li>collision resistance.</li>
+</ol>
 
 § 2º Hash functions are considered irreversible because the original input cannot be feasibly reconstructed from the output digest.
 
@@ -75,8 +85,10 @@ III - collision resistance.
 
 § 2º MACs provide the following guarantees:
 
-I - integrity of the message;  
-II - authenticity of the message origin.
+<ol type="I">
+  <li>integrity of the message;</li>
+  <li>authenticity of the message origin.</li>
+</ol>
 
 § 3º MAC constructions include HMAC and Poly1305.
 
@@ -90,8 +102,10 @@ II - authenticity of the message origin.
 
 § 1º The key pair consists of:
 
-I - a public key, which may be distributed freely;  
-II - a private key, which must remain strictly confidential.
+<ol type="I">
+  <li>a public key, which may be distributed freely;</li>
+  <li>a private key, which must remain strictly confidential.</li>
+</ol>
 
 § 2º Operations performed with one key can only be verified or reversed using the other key of the pair.
 
@@ -105,9 +119,11 @@ II - a private key, which must remain strictly confidential.
 
 § 2º Digital signatures provide the following guarantees:
 
-I - authenticity of the signer;  
-II - integrity of the signed data;  
-III - non-repudiation of authorship.
+<ol type="I">
+  <li>authenticity of the signer;</li>
+  <li>integrity of the signed data;</li>
+  <li>non-repudiation of authorship.</li>
+</ol>
 
 § 3º In practice, digital signatures are applied over cryptographic hashes of the original data.
 
@@ -121,9 +137,11 @@ III - non-repudiation of authorship.
 
 § 1º The process consists of:
 
-I - generation of a symmetric key;  
-II - encryption of the symmetric key using a public key;  
-III - recovery of the symmetric key using the corresponding private key.
+<ol type="I">
+  <li>generation of a symmetric key;</li>
+  <li>encryption of the symmetric key using a public key;</li>
+  <li>recovery of the symmetric key using the corresponding private key.</li>
+</ol>
 
 § 2º This mechanism enables hybrid cryptographic systems combining symmetric efficiency with asymmetric key distribution security.
 
@@ -141,8 +159,10 @@ III - recovery of the symmetric key using the corresponding private key.
 
 § 1º In the Elliptic Curve Diffie-Hellman (ECDH) protocol:
 
-I - each party generates a public and private key pair;  
-II - shared secrets are computed by combining private and public keys.
+<ol type="I">
+  <li>each party generates a public and private key pair;</li>
+  <li>shared secrets are computed by combining private and public keys.</li>
+</ol>
 
 § 2º The resulting shared secret is identical for both parties and cannot be derived by external observers.
 
@@ -158,9 +178,11 @@ II - shared secrets are computed by combining private and public keys.
 
 § 6º Its design objectives include:
 
-I - high computational performance;  
-II - resistance to implementation errors;  
-III - robustness against side-channel attacks.
+<ol type="I">
+  <li>high computational performance;</li>
+  <li>resistance to implementation errors;</li>
+  <li>robustness against side-channel attacks.</li>
+</ol>
 
 § 7º X25519 is widely used in modern secure communication protocols, including TLS 1.3 and Signal.
 
