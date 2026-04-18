@@ -7,9 +7,9 @@
 Art. 1º The EDGE Toolkit ("edgetk") is a cryptographic toolkit designed to provide secure and high-performance primitives for modern computational systems, particularly those operating in distributed and edge environments.
 
 § 1º The design of edgetk prioritizes:
-I. correctness in the implementation of cryptographic operations;  
-II. composability between primitives and protocols;  
-III. resistance to common implementation errors and misuse patterns.  
+i. correctness in the implementation of cryptographic operations;  
+ii. composability between primitives and protocols;  
+iii. resistance to common implementation errors and misuse patterns.  
 
 § 2º The organization of cryptographic functionality within edgetk is structured according to the following axes:
 I - key model, distinguishing between symmetric and asymmetric cryptography;  
