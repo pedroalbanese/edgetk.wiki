@@ -30,7 +30,7 @@
 
 ---
 
-### SECTION I — BULK ENCRYPTION
+#### SECTION I — BULK ENCRYPTION
 
 **Art. 3º** Bulk encryption refers to symmetric cryptographic schemes in which ciphertext may be reverted to plaintext using the same secret key.
 
@@ -61,7 +61,7 @@
 
 ---
 
-### SECTION II — HASH FUNCTIONS AND MACs
+#### SECTION II — HASH FUNCTIONS AND MACs
 
 **Art. 4º** Cryptographic hash functions are irreversible functions that map arbitrary input data to fixed-size outputs.
 
@@ -111,7 +111,7 @@
 
 ---
 
-### SECTION I — DIGITAL SIGNATURES
+#### SECTION I — DIGITAL SIGNATURES
 
 **Art. 7º** Digital signatures are asymmetric cryptographic mechanisms used to ensure authenticity, integrity, and non-repudiation of digital data.
 
@@ -131,7 +131,7 @@
 
 ---
 
-### SECTION II — ELGAMAL KEY WRAPPING
+#### SECTION II — ELGAMAL KEY WRAPPING
 
 **Art. 8º** ElGamal key wrapping is an asymmetric encryption mechanism used to securely encapsulate symmetric cryptographic keys.
 
@@ -149,13 +149,13 @@
 
 ---
 
-### SECTION III — KEY AGREEMENT PROTOCOLS
+#### SECTION III — KEY AGREEMENT PROTOCOLS
 
 **Art. 9º** Key agreement protocols are asymmetric mechanisms used to derive shared secrets between parties over insecure channels.
 
 ---
 
-#### ECDH
+##### ECDH
 
 § 1º In the Elliptic Curve Diffie-Hellman (ECDH) protocol:
 
@@ -172,7 +172,7 @@
 
 ---
 
-#### X25519
+##### X25519
 
 § 5º X25519 is a standardized and optimized instantiation of ECDH based on Curve25519.
 
