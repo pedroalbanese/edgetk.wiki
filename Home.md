@@ -1,5 +1,5 @@
 # EDGE Toolkit Wiki
-
+## Cryptographic Primitives
 ### Overview
 
 edgetk is a cryptographic toolkit designed to provide secure, high-performance primitives for modern systems, particularly those operating in distributed and edge environments. Its design emphasizes correctness, composability, and resistance to common implementation errors. The toolkit organizes cryptographic functionality along three main axes:
