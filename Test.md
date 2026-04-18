@@ -1,247 +1,173 @@
-# EDGE Toolkit Wiki
+# EDGE Toolkit Cryptographic Law (edgetk)
 
-## Cryptographic Primitives
+## GENERAL PROVISIONS
 
-### Overview
+### CHAPTER I — PURPOSE AND STRUCTURE
 
-edgetk is a cryptographic toolkit designed to provide secure, high-performance primitives for modern systems, particularly those operating in distributed and edge environments. Its design emphasizes correctness, composability, and resistance to common implementation errors. The toolkit organizes cryptographic functionality along three main axes:
+**Art. 1º** This Law establishes the structural and conceptual framework for the cryptographic primitives implemented in the EDGE Toolkit (edgetk), defining their classification, purpose, and operational semantics.
 
-§ 1º  
-<ol type="I">
-  <li>Key model: symmetric vs. asymmetric</li>
-  <li>Reversibility: whether original data can be recovered</li>
-  <li>Security objective: confidentiality, integrity, authentication, or key agreement</li>
-</ol>
+§ 1º The edgetk system is designed to operate in distributed and edge computing environments, prioritizing security, performance, and composability.
 
-By structuring cryptographic primitives in this way, edgetk aims to make correct usage more intuitive while reducing the likelihood of misuse.
+§ 2º The cryptographic primitives are organized according to the following structural axes:
 
----
+I - the key model, distinguishing symmetric and asymmetric cryptography;  
+II - the reversibility of operations, indicating whether original data can be recovered;  
+III - the security objective, including confidentiality, integrity, authentication, and key agreement.
 
-## Topics
-
-### 1. Symmetric Cryptography
-
-Symmetric cryptography relies on a single shared secret key used by both the sender and the receiver. Because it avoids the computational overhead of public-key operations, it is significantly more efficient and is therefore the standard approach for encrypting large volumes of data.
+§ 3º This structure is intended to reduce misuse and improve the correctness of cryptographic implementations.
 
 ---
 
-#### 1.1 Reversible Symmetric Cryptography (Bulk Encryption)
+### CHAPTER II — SYMMETRIC CRYPTOGRAPHY
 
-Reversible symmetric cryptography refers to encryption schemes where ciphertext can be transformed back into the original plaintext using the same secret key.
+**Art. 2º** Symmetric cryptography is defined as the class of cryptographic mechanisms in which a single secret key is used for both encryption and decryption operations.
 
-The primary goal of bulk encryption is confidentiality: ensuring that unauthorized parties cannot access the content of the data.
+§ 1º Symmetric cryptography is characterized by high computational efficiency and is primarily used for the protection of large volumes of data.
 
-Modern symmetric encryption schemes are typically implemented as Authenticated Encryption with Associated Data (AEAD), which simultaneously provides:
-
-§ 1º  
-<ol type="I">
-  <li>Confidentiality: the plaintext is hidden</li>
-  <li>Integrity: tampering with ciphertext is detectable</li>
-  <li>Authenticity: the data origin can be verified (implicitly through possession of the key)</li>
-</ol>
-
-Two widely used AEAD constructions are:
-
-§ 2º  
-<ol type="I">
-  <li>AES-GCM (Advanced Encryption Standard in Galois/Counter Mode): a hardware-accelerated block cipher mode widely supported across platforms</li>
-  <li>ChaCha20-Poly1305: a stream cipher combined with a MAC, optimized for software performance and commonly used in mobile and low-power environments</li>
-</ol>
-
-Key considerations for bulk encryption include:
-
-§ 3º  
-<ol type="I">
-  <li>Nonce/IV uniqueness: reuse can break security guarantees</li>
-  <li>Key lifecycle management: secure generation, storage, and rotation</li>
-  <li>Proper use of authenticated modes to avoid separate encryption and MAC composition errors</li>
-</ol>
-
-Typical applications include file encryption, secure network communication, and data-at-rest protection.
+§ 2º The use of symmetric cryptography requires strict control of secret key distribution and lifecycle management.
 
 ---
 
-#### 1.2 Irreversible Symmetric Primitives (Hash Functions and MACs)
+### SECTION I — BULK ENCRYPTION
 
-Irreversible primitives do not allow recovery of the original input. Instead, they produce fixed-size outputs that serve as verifiable representations of data.
+**Art. 3º** Bulk encryption refers to symmetric cryptographic schemes in which ciphertext may be reverted to plaintext using the same secret key.
 
-##### Hash Functions
+§ 1º The primary objective of bulk encryption is to ensure confidentiality of information.
 
-A cryptographic hash function takes an input of arbitrary size and produces a fixed-length output called a digest. These functions are deterministic and designed with the following security properties:
+§ 2º Modern bulk encryption schemes are implemented using Authenticated Encryption with Associated Data (AEAD), which provides:
 
-§ 1º  
-<ol type="I">
-  <li>Preimage resistance: given a hash output, it should be computationally infeasible to find an input that produces it</li>
-  <li>Second-preimage resistance: given an input, it should be infeasible to find a different input with the same hash</li>
-  <li>Collision resistance: it should be infeasible to find any two distinct inputs that produce the same hash</li>
-</ol>
+I - confidentiality, ensuring that plaintext remains hidden;  
+II - integrity, ensuring that unauthorized modifications are detectable;  
+III - authenticity, ensuring that ciphertext originates from a holder of the secret key.
 
-Hash functions are considered irreversible because reconstructing the original input from the digest is computationally infeasible.
+§ 3º The following constructions are commonly used:
 
-Common hash functions include SHA-256 and SHA-3. They are used in:
+I - AES-GCM, based on the Advanced Encryption Standard in Galois/Counter Mode;  
+II - ChaCha20-Poly1305, a stream cipher combined with a message authentication code.
 
-§ 2º  
-<ol type="I">
-  <li>Data integrity verification</li>
-  <li>Digital signatures (as a preprocessing step)</li>
-  <li>Password storage (when combined with salting and key stretching)</li>
-  <li>Content addressing and fingerprinting</li>
-</ol>
+§ 4º The secure use of bulk encryption depends on the following requirements:
 
-##### Message Authentication Codes (MACs)
-
-A Message Authentication Code (MAC) is a keyed function that produces a fixed-size tag from a message and a secret key. Unlike hash functions, MACs require a shared secret and provide:
-
-§ 1º  
-<ol type="I">
-  <li>Integrity: detection of any modification to the message</li>
-  <li>Authenticity: assurance that the message was generated by someone with access to the key</li>
-</ol>
-
-A widely used construction is HMAC (Hash-based Message Authentication Code), which combines a hash function with a secret key in a secure way. Another example is Poly1305, often used alongside ChaCha20.
-
-MACs are irreversible in the sense that the original message cannot be derived from the MAC value, and the key cannot be inferred from observing MACs.
-
-Common use cases include:
-
-§ 2º  
-<ol type="I">
-  <li>API request signing</li>
-  <li>Secure messaging</li>
-  <li>Protocol-level message validation</li>
-</ol>
+I - uniqueness of nonces or initialization vectors;  
+II - proper key lifecycle management, including generation, storage, and rotation;  
+III - correct use of authenticated encryption modes.
 
 ---
 
-### 2. Asymmetric Cryptography
+### SECTION II — HASH FUNCTIONS AND MACs
 
-Asymmetric cryptography uses a pair of mathematically related keys:
+**Art. 4º** Cryptographic hash functions are irreversible functions that map arbitrary input data to fixed-size outputs.
 
-§ 1º  
-<ol type="I">
-  <li>A public key, which can be shared openly</li>
-  <li>A private key, which must remain secret</li>
-</ol>
+§ 1º A cryptographic hash function must satisfy the following properties:
 
-Operations performed with one key can only be reversed or verified using the other. This model enables secure communication between parties that have not previously shared a secret.
+I - preimage resistance;  
+II - second-preimage resistance;  
+III - collision resistance.
 
----
+§ 2º Hash functions are considered irreversible because the original input cannot be feasibly reconstructed from the output digest.
 
-#### 2.1 Reversible Asymmetric Cryptography
-
-In this context, "reversible" refers to constructions where one operation (e.g., encryption or signing) can be verified or reversed using the corresponding key.
-
-##### Digital Signatures
-
-Digital signature schemes allow a party to sign data using a private key, producing a signature that can be verified by anyone with the corresponding public key.
-
-They provide three essential guarantees:
-
-§ 1º  
-<ol type="I">
-  <li>Authenticity: the signer is identified as the holder of the private key</li>
-  <li>Integrity: any modification to the signed data invalidates the signature</li>
-  <li>Non-repudiation: the signer cannot plausibly deny having produced the signature</li>
-</ol>
-
-In practice, data is first hashed, and the signature algorithm is applied to the hash rather than the raw data.
-
-Common algorithms include:
-
-§ 2º  
-<ol type="I">
-  <li>ECDSA (Elliptic Curve Digital Signature Algorithm)</li>
-  <li>EdDSA (Edwards-curve Digital Signature Algorithm), particularly Ed25519, which offers better safety properties and simpler implementation</li>
-</ol>
-
-Digital signatures are used in:
-
-§ 3º  
-<ol type="I">
-  <li>Software distribution</li>
-  <li>Secure communication protocols</li>
-  <li>Identity systems</li>
-  <li>Blockchain technologies</li>
-</ol>
-
-##### ElGamal Key Wrapping
-
-ElGamal-based key wrapping is a public-key encryption technique used to securely encapsulate symmetric keys.
-
-Instead of encrypting large datasets directly with asymmetric cryptography (which is inefficient), a random symmetric key is generated and then encrypted using the recipient’s public key. The encrypted symmetric key can only be recovered using the corresponding private key.
-
-This approach enables hybrid encryption systems, combining:
-
-§ 1º  
-<ol type="I">
-  <li>The efficiency of symmetric encryption for data</li>
-  <li>The secure key distribution properties of asymmetric encryption</li>
-</ol>
-
-ElGamal operates over groups (commonly elliptic curves in modern variants) and relies on the hardness of the discrete logarithm problem.
+§ 3º Hash functions are used for data integrity verification, digital signature preprocessing, password protection, and content addressing.
 
 ---
 
-#### 2.2 Irreversible Asymmetric Primitives (Key Agreement)
+**Art. 5º** Message Authentication Codes (MACs) are keyed cryptographic functions used to ensure integrity and authenticity of messages.
 
-Irreversible asymmetric primitives are primarily used for deriving shared secrets rather than encrypting or signing data directly. The resulting shared secret cannot be used to reconstruct the original private keys.
+§ 1º MACs require a shared secret key between communicating parties.
 
-##### ECDH (Elliptic Curve Diffie-Hellman)
+§ 2º MACs provide the following guarantees:
 
-ECDH is a key agreement protocol that allows two parties to derive a shared secret over an insecure channel.
+I - integrity of the message;  
+II - authenticity of the message origin.
 
-Each party generates:
+§ 3º MAC constructions include HMAC and Poly1305.
 
-§ 1º  
-<ol type="I">
-  <li>A private key (kept secret)</li>
-  <li>A public key (shared openly)</li>
-</ol>
-
-By combining their private key with the other party’s public key, both parties independently compute the same shared secret. An eavesdropper observing only the public keys cannot feasibly derive this secret.
-
-The security of ECDH relies on the hardness of the elliptic curve discrete logarithm problem.
-
-The shared secret is typically passed through a key derivation function (KDF) before being used as a symmetric key.
-
-ECDH is widely used in:
-
-§ 2º  
-<ol type="I">
-  <li>TLS (Transport Layer Security)</li>
-  <li>Secure messaging protocols</li>
-  <li>VPNs and encrypted tunnels</li>
-</ol>
-
-##### X25519
-
-X25519 is a specific instantiation of elliptic curve Diffie-Hellman using Curve25519. It is designed for simplicity, performance, and resistance to implementation errors.
-
-Key properties include:
-
-§ 1º  
-<ol type="I">
-  <li>A fixed, well-studied curve with safe parameters</li>
-  <li>Resistance to common side-channel attacks</li>
-  <li>Minimal configuration, reducing the risk of misuse</li>
-  <li>High performance across a wide range of platforms</li>
-</ol>
-
-X25519 is considered a modern standard for key agreement and is used in protocols such as TLS 1.3, Signal, and other secure communication systems.
-
-Like ECDH, it produces a shared secret that is then processed by a key derivation function.
+§ 4º MACs are irreversible in the sense that neither the original message nor the secret key can be derived from the authentication tag.
 
 ---
 
-## Next Steps
+### CHAPTER III — ASYMMETRIC CRYPTOGRAPHY
 
-Future expansions of the edgetk Wiki may include:
+**Art. 6º** Asymmetric cryptography is defined as the class of cryptographic mechanisms based on a pair of mathematically related keys.
 
-§ 1º  
-<ol type="I">
-  <li>Hybrid cryptographic constructions combining symmetric and asymmetric techniques</li>
-  <li>Formal threat models and attacker assumptions</li>
-  <li>Detailed API documentation and usage examples</li>
-  <li>Common pitfalls and misuse patterns in cryptographic implementations</li>
-  <li>Key management strategies, including generation, storage, rotation, and derivation</li>
-</ol>
+§ 1º The key pair consists of:
+
+I - a public key, which may be distributed freely;  
+II - a private key, which must remain strictly confidential.
+
+§ 2º Operations performed with one key can only be verified or reversed using the other key of the pair.
+
+---
+
+### SECTION I — DIGITAL SIGNATURES
+
+**Art. 7º** Digital signatures are asymmetric cryptographic mechanisms used to ensure authenticity, integrity, and non-repudiation of digital data.
+
+§ 1º A digital signature is generated using a private key and verified using the corresponding public key.
+
+§ 2º Digital signatures provide the following guarantees:
+
+I - authenticity of the signer;  
+II - integrity of the signed data;  
+III - non-repudiation of authorship.
+
+§ 3º In practice, digital signatures are applied over cryptographic hashes of the original data.
+
+§ 4º Common signature algorithms include ECDSA and EdDSA (Ed25519).
+
+---
+
+### SECTION II — ELGAMAL KEY WRAPPING
+
+**Art. 8º** ElGamal key wrapping is an asymmetric encryption mechanism used to securely encapsulate symmetric cryptographic keys.
+
+§ 1º The process consists of:
+
+I - generation of a symmetric key;  
+II - encryption of the symmetric key using a public key;  
+III - recovery of the symmetric key using the corresponding private key.
+
+§ 2º This mechanism enables hybrid cryptographic systems combining symmetric efficiency with asymmetric key distribution security.
+
+§ 3º The security of ElGamal-based schemes relies on the hardness of the discrete logarithm problem.
+
+---
+
+### SECTION III — KEY AGREEMENT PROTOCOLS
+
+**Art. 9º** Key agreement protocols are asymmetric mechanisms used to derive shared secrets between parties over insecure channels.
+
+---
+
+#### ECDH
+
+§ 1º In the Elliptic Curve Diffie-Hellman (ECDH) protocol:
+
+I - each party generates a public and private key pair;  
+II - shared secrets are computed by combining private and public keys.
+
+§ 2º The resulting shared secret is identical for both parties and cannot be derived by external observers.
+
+§ 3º The security of ECDH relies on the elliptic curve discrete logarithm problem.
+
+§ 4º The derived secret is processed through a key derivation function before use.
+
+---
+
+#### X25519
+
+§ 5º X25519 is a standardized and optimized instantiation of ECDH based on Curve25519.
+
+§ 6º Its design objectives include:
+
+I - high computational performance;  
+II - resistance to implementation errors;  
+III - robustness against side-channel attacks.
+
+§ 7º X25519 is widely used in modern secure communication protocols, including TLS 1.3 and Signal.
+
+---
+
+## FINAL PROVISIONS
+
+**Art. 10º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Law.
+
+§ 1º Future extensions may include hybrid cryptographic systems, threat models, implementation guidelines, and key management policies.
