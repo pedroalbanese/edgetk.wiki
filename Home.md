@@ -53,7 +53,7 @@ Typical applications include file encryption, secure network communication, and 
 
 ---
 
-#### 1.2 Irreversible Symmetric Primitives (Hash Functions and MACs)
+#### 1.2 Irreversible Symmetric Primitives (Hash Functions, KDFs and MACs)
 
 Irreversible primitives do not allow recovery of the original input. Instead, they produce fixed-size outputs that serve as verifiable representations of data.
 
