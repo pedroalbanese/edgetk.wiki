@@ -19,6 +19,8 @@ By structuring cryptographic primitives in this way, edgetk aims to make correct
 ---
 
 ## EDGETk Core
+
+```mermaid
 %% EDGETk Architecture - Core on the left, Symmetric above Asymmetric
 graph LR
     A[EDGETk Core]
@@ -53,6 +55,7 @@ graph LR
     %% Connect Core to top-level Symmetric and Asymmetric
     A --> SymmetricModules
     A --> AsymmetricModules
+```
 
 ## Synopsis
 
