@@ -3,7 +3,7 @@
 
 ### Wiki Index
 
-- [Codex](Codex) – How to compile in Go and Crystal
+- [Codex](Codex) – Toolkit Normative
 
 ### Overview
 
