@@ -48,8 +48,7 @@
 <ol type="I">
   <li>signature verification using the issuing CA's public key;</li>
   <li>validity period checking against the current system time;</li>
-  <li>revocation status verification via CRL or OCSP;</li>
-  <li>chain of trust verification up to a trusted root CA.</li>
+  <li>revocation status verification via CRL.</li>
 </ol>
 
 ---
@@ -65,7 +64,6 @@
 <ol type="I">
   <li>the serial number of the revoked certificate;</li>
   <li>the revocation date;</li>
-  <li>the revocation reason code (optional but recommended).</li>
 </ol>
 
 § 3º The CRL itself shall be signed by the issuing CA using its private key, ensuring authenticity and integrity.
