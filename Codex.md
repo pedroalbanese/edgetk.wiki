@@ -1,4 +1,4 @@
-# EDGE Toolkit Cryptographic Law (edgetk)
+# EDGE Toolkit Normative (edgetk)
 
 ## GENERAL PROVISIONS
 
