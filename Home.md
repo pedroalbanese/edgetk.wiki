@@ -1,8 +1,13 @@
-# EDGE Toolkit Wiki
+# EDGE Toolkit: Home
 ## Cryptographic Primitives
+
+### Wiki Index
+
+- [Codex](Codex) – How to compile in Go and Crystal
+
 ### Overview
 
-edgetk is a cryptographic toolkit designed to provide secure, high-performance primitives for modern systems, particularly those operating in distributed and edge environments. Its design emphasizes correctness, composability, and resistance to common implementation errors. The toolkit organizes cryptographic functionality along three main axes:
+EDGE Toolkit is a cryptographic toolkit designed to provide secure, high-performance primitives for modern systems, particularly those operating in distributed and edge environments. Its design emphasizes correctness, composability, and resistance to common implementation errors. The toolkit organizes cryptographic functionality along three main axes:
 
 - Key model: symmetric vs. asymmetric
 - Reversibility: whether original data can be recovered
