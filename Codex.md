@@ -190,6 +190,6 @@
 
 ## FINAL PROVISIONS
 
-**Art. 10º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Law.
+**Art. 10º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
 
 § 1º Future extensions may include hybrid cryptographic systems, threat models, implementation guidelines, and key management policies.
