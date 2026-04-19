@@ -147,8 +147,8 @@
 
 <ol type="I">
   <li>Boneh-Franklin IBE;</li>
-  <li>Cha-Cheon IBE;</li>
-  <li>Hess IBE/IBS.</li>
+  <li>Cha-Cheon IBS;</li>
+  <li>Hess IBS.</li>
 </ol>
 
 ---
