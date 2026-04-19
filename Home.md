@@ -1,5 +1,5 @@
 # EDGE Toolkit: Home
-## Cryptographic Primitives
+## Cryptographic Primitives Classification
 
 ### Wiki Index
 
