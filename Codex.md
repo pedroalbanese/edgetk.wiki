@@ -4,7 +4,7 @@
 
 ### CHAPTER I — PURPOSE AND STRUCTURE
 
-**Art. 1º** This Law establishes the structural and conceptual framework for the cryptographic primitives implemented in the EDGE Toolkit (edgetk), defining their classification, purpose, and operational semantics.
+**Art. 1º** This Normative establishes the structural and conceptual framework for the cryptographic primitives implemented in the EDGE Toolkit (edgetk), defining their classification, purpose, and operational semantics.
 
 § 1º The edgetk system is designed to operate in distributed and edge computing environments, prioritizing security, performance, and composability.
 
