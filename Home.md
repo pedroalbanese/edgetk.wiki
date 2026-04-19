@@ -3,7 +3,7 @@
 
 ### Wiki Index
 
-- [Codex](Codex) – Toolkit Normative
+- [Codex](Codex) – General Normative
 - [Codex Appendix I](Codex-Appendix-I) – X.509 Public Key Infrastructure – CRL, CSR, and Certificates
 - [Codex Appendix II](Codex-Appendix-II) – Identity-Based Cryptography – IBE, Threshold IBE, and Key Management
 ### Overview
