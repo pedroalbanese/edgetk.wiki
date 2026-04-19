@@ -4,8 +4,9 @@
 ### Wiki Index
 
 - [Codex](Codex) – General Normative
-- [Codex Appendix I](Codex-Appendix-I) – X.509 Public Key Infrastructure – CRL, CSR, and Certificates
-- [Codex Appendix II](Codex-Appendix-II) – Identity-Based Cryptography – IBE, Threshold IBE, and Key Management
+- [Codex Appendix I](Codex-Appendix-I) – X.509 Public Key Infrastructure — CRL, CSR, and Certificates
+- [Codex Appendix II](Codex-Appendix-II) – Identity-Based Cryptography — IBE, Threshold IBE, and Key Management
+- [Codex Appendix III](Codex-Appendix-III) – Bulk Encryption — Block Ciphers, Stream Ciphers, and AEAD Modes
 ### Abstract
 
 EDGE Toolkit is a cryptographic toolkit designed to provide secure, high-performance primitives for modern systems, particularly those operating in distributed and edge environments. Its design emphasizes correctness, composability, and resistance to common implementation errors. The toolkit organizes cryptographic functionality along three main axes:
