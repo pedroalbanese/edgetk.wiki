@@ -4,7 +4,7 @@
 ### Wiki Index
 
 - [Codex](Codex) – Toolkit Normative
-- [Codex Appendix I](Codex Appendix I) – X.509 Public Key Infrastructure – CRL, CSR, and Certificates
+- ["Codex Appendix I"]("Codex Appendix I") – X.509 Public Key Infrastructure – CRL, CSR, and Certificates
 
 ### Overview
 
