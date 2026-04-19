@@ -219,7 +219,7 @@
 
 ### CHAPTER VI — FINAL PROVISIONS
 
-**Art. 13º** This Appendix may be extended to include additional IBC mechanisms, including Identity-Based Signatures (IBS), Hierarchical IBE (HIBE), and key revocation mechanisms based on time or identity updates.
+**Art. 13º** This Appendix may be extended to include additional IBC mechanisms, including Identity-Based Signatures (IBS), and key revocation mechanisms based on time or identity updates.
 
 § 1º Future extensions shall maintain compatibility with the bilinear pairing framework established in this Appendix.
 
