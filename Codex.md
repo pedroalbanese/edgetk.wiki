@@ -1,4 +1,4 @@
-# EDGE Toolkit Normative (edgetk)
+# EDGE Toolkit: Normative
 
 ## GENERAL PROVISIONS
 
