@@ -1,4 +1,4 @@
-# History of Cryptography (Under Construction)
+# History of Cryptography
 
 Cryptography is an area of cryptology that studies and practices principles and techniques for secure communication in the presence of adversaries. But generally, cryptography refers to the construction and analysis of protocols that prevent third parties, or the public, from reading private messages.
 
