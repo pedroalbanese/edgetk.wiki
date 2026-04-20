@@ -4,10 +4,10 @@
 ### Wiki Index
 
 - [Codex](Codex) – General Normative
-  - [Codex Appendix I](Codex-Appendix-I) – X.509 Public Key Infrastructure — CRL, CSR, and Certificates
-  - [Codex Appendix II](Codex-Appendix-II) – Identity-Based Cryptography — IBE, Threshold IBE, and Key Management
-  - [Codex Appendix III](Codex-Appendix-III) – Bulk Encryption — Block Ciphers, Stream Ciphers, and AEAD Modes
-  - [Codex Appendix IV](Codex-Appendix-IV) – Hash Functions, MACs, KDFs, and Password Hashing Schemes (PHS)
+  - [Appendix I](Codex-Appendix-I) – X.509 Public Key Infrastructure — CRL, CSR, and Certificates
+  - [Appendix II](Codex-Appendix-II) – Identity-Based Cryptography — IBE, Threshold IBE, and Key Management
+  - [Appendix III](Codex-Appendix-III) – Bulk Encryption — Block Ciphers, Stream Ciphers, and AEAD Modes
+  - [Appendix IV](Codex-Appendix-IV) – Hash Functions, MACs, KDFs, and Password Hashing Schemes (PHS)
 - [History](History) – History of Cryptography 
 ### Abstract
 
