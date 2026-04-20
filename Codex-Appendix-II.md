@@ -1,7 +1,7 @@
 # EDGE Toolkit: Normative
 
 ## APPENDIX II – IBC  
-(Identity-Based Cryptography – IBE, Threshold IBE, and Key Management)
+(Identity-Based Cryptography – IBE/IBS, Threshold IBE, and Key Management)
 
 ### CHAPTER I — GENERAL PROVISIONS
 
