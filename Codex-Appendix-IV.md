@@ -1,6 +1,7 @@
 # EDGE Toolkit: Normative
 
-## APPENDIX IV – HASH FUNCTIONS, MACs, KDFs, AND PASSWORD HASHING SCHEMES
+## APPENDIX IV
+(Hash Functions, MACs, KDFs, and Password Hashing Schemes)
 
 ### CHAPTER I — GENERAL PROVISIONS
 
