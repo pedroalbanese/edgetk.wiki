@@ -338,7 +338,6 @@
 
 <ol type="I">
   <li>use HMAC-SHA-256 as the default MAC construction;</li>
-  <li>use KMAC when SHA-3 is already deployed in the system;</li>
   <li>use BLAKE2 in keyed mode for high-performance applications;</li>
   <li>use Poly1305 as part of AEAD (ChaCha20-Poly1305) or when a polynomial-based MAC is specifically required.</li>
 </ol>
@@ -346,8 +345,7 @@
 § 3º **KDF selection**:
 
 <ol type="I">
-  <li>use HKDF with SHA-256 as the default KDF for key expansion from high-entropy secrets;</li>
-  <li>use SHAKE (SHA-3) for KDF when SHA-3 is already in use;</li>
+  <li>use HKDF with SHA3-256 as the default KDF for key expansion from high-entropy secrets;</li>
   <li>use password hashing schemes (Chapter V) exclusively for password-based key derivation.</li>
 </ol>
 
@@ -355,8 +353,7 @@
 
 <ol type="I">
   <li>use Argon2id as the default password hashing scheme;</li>
-  <li>use bcrypt for legacy systems or when Argon2 is unavailable;</li>
-  <li>use PBKDF2 only when neither Argon2 nor bcrypt is available, with appropriately high iteration counts;</li>
+  <li>use PBKDF2 only when neither Argon2 nor Scrypt is available, with appropriately high iteration counts;</li>
   <li>all password hashing operations shall use a minimum salt length of 128 bits (16 bytes).</li>
 </ol>
 
@@ -374,23 +371,7 @@
   <li>password hash salts: minimum 128 bits (16 bytes); 256 bits (32 bytes) recommended.</li>
 </ol>
 
-§ 2º **Argon2 parameter recommendations**:
-
-<ol type="I">
-  <li>authentication and interactive logins: memory = 64 MB, iterations = 3, parallelism = 1, output length = 256 bits;</li>
-  <li>file and disk encryption: memory = 256 MB, iterations = 4, parallelism = 2, output length = 256 bits;</li>
-  <li>offline key storage: memory = 1 GB, iterations = 5, parallelism = 4, output length = 512 bits.</li>
-</ol>
-
-§ 3º **bcrypt parameter recommendations**:
-
-<ol type="I">
-  <li>minimum cost factor: 10;</li>
-  <li>recommended cost factor for new deployments: 12 or higher;</li>
-  <li>cost factor shall be increased as processing power improves over time.</li>
-</ol>
-
-§ 4º **PBKDF2 parameter recommendations** (when used):
+§ 2º **PBKDF2 parameter recommendations** (when used):
 
 <ol type="I">
   <li>minimum iteration count for SHA-256: 600,000;</li>
