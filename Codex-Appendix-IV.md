@@ -220,21 +220,22 @@
   <li>recommended for deriving keys from Diffie-Hellman shared secrets and other high-entropy sources.</li>
 </ol>
 
-§ 2º **KDF based on SHA-3 (KECCAK)**:
+§ 2º **Lyra2**:
 
 <ol type="I">
-  <li>uses the SHAKE extendable-output functions (XOFs);</li>
-  <li>provides arbitrary-length output directly from the sponge construction;</li>
-  <li>simpler than HKDF when SHA-3 is already in use;</li>
-  <li>approved for deriving keys from high-entropy secrets.</li>
+  <li>a password-based key derivation function (PBKDF) designed for high memory hardness;</li>
+  <li>provides resistance against GPU, FPGA, and ASIC brute-force attacks;</li>
+  <li>supports configurable parameters for time cost, memory cost, and parallelism;</li>
+  <li>approved for deriving cryptographic keys from both high-entropy secrets and passwords.</li>
 </ol>
 
-§ 3º **BLAKE2 as KDF**:
+§ 3º **BLAKE3 as KDF**:
 
 <ol type="I">
-  <li>BLAKE2 includes built-in key derivation capabilities via its salt and personalization parameters;</li>
-  <li>provides high performance and arbitrary output length;</li>
-  <li>approved for use in edgetk as a lightweight KDF alternative.</li>
+  <li>a cryptographic hash function with built-in keyed mode and extendable output (XOF);</li>
+  <li>provides significantly higher performance than BLAKE2 and SHA-3 in software;</li>
+  <li>supports arbitrary output length and parallelizable tree hashing;</li>
+  <li>approved for use in edgetk as a high-performance KDF alternative for key expansion from high-entropy secrets.</li>
 </ol>
 
 ---
@@ -282,14 +283,14 @@
   <li>minimum parameters: memory of 64 MB, 3 iterations, parallelism of 1 for interactive systems; higher values are recommended for offline storage.</li>
 </ol>
 
-§ 2º **bcrypt**:
+§ 2º **Scrypt**:
 
 <ol type="I">
-  <li>based on the Blowfish block cipher with a configurable cost factor (log2 rounds);</li>
-  <li>includes a 128-bit salt automatically generated per password;</li>
-  <li>output includes the salt, cost factor, and hash in a single encoded string;</li>
-  <li>minimum cost factor shall be 10 (2¹⁰ rounds); cost factor shall be increased as hardware improves;</li>
-  <li>recommended for legacy compatibility and environments where Argon2 is not available.</li>
+  <li>a memory-hard password hashing function designed to resist large-scale hardware attacks;</li>
+  <li>requires configurable parameters: memory cost (N), block size (r), and parallelization factor (p);</li>
+  <li>includes a cryptographically random salt of at least 128 bits;</li>
+  <li>minimum memory cost (N) shall be 16384 (2¹⁴); block size (r) shall be 8; parallelization (p) shall be 1 for interactive systems;</li>
+  <li>recommended for environments requiring memory hardness where Argon2 is not available.</li>
 </ol>
 
 § 3º **PBKDF2 (Password-Based Key Derivation Function 2)**:
@@ -300,14 +301,6 @@
   <li>not memory-hard, making it less resistant to GPU and ASIC attacks than Argon2;</li>
   <li>approved only when Argon2 is unavailable; minimum iteration count shall be 600,000 for SHA-256;</li>
   <li>shall be used with HMAC-SHA-256 or HMAC-SHA-512, never with SHA-1 or MD5.</li>
-</ol>
-
-§ 4º **Balloon** (optional):
-
-<ol type="I">
-  <li>memory-hard password hashing function with provable security guarantees;</li>
-  <li>provides resistance against GPU and ASIC attacks comparable to Argon2;</li>
-  <li>approved as an alternative to Argon2 for specialized applications.</li>
 </ol>
 
 ---
