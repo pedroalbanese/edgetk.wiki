@@ -324,7 +324,7 @@
 
 **Art. 14º** This Appendix may be extended to include additional AEAD modes, block ciphers, or stream ciphers, provided they conform to the classification framework established in this Appendix and the General Codex.
 
-§ 1º Future extensions may include modes such as CCM, OCB, or XChaCha20-Poly1305.
+§ 1º Future extensions may include modes such as CCM, OCB, EAX, or SIV.
 
 § 2º Any proposed addition shall demonstrate resistance to known cryptanalytic attacks and provide clear performance and security trade-offs.
 
