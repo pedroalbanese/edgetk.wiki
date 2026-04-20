@@ -288,4 +288,4 @@ The field of cryptography continues to evolve rapidly. Active research areas inc
 - **Threshold Cryptography** – Distributing trust across multiple parties for signatures, decryption, and key generation.
 - **Verifiable Random Functions (VRFs)** – Used in blockchain consensus and leader election.
 - **Cryptography for AI/ML** – Privacy-preserving machine learning and secure aggregation.
-- **Lightweight Cryptography** – Algorithms optimized for IoT and constrained devices (e.g., Ascon, SPARKLE).
+- **Lightweight Cryptography** – Algorithms optimized for IoT and constrained devices (e.g., Ascon, Curupira).
