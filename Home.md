@@ -8,7 +8,7 @@
 - [Codex Appendix II](Codex-Appendix-II) – Identity-Based Cryptography — IBE, Threshold IBE, and Key Management
 - [Codex Appendix III](Codex-Appendix-III) – Bulk Encryption — Block Ciphers, Stream Ciphers, and AEAD Modes
 - [Codex Appendix IV](Codex-Appendix-IV) – Hash Functions, MACs, KDFs, and Password Hashing Schemes (PHS)
-- [History](Hisotry) – History of Cryptography 
+- [History](History) – History of Cryptography 
 ### Abstract
 
 EDGE Toolkit is a cryptographic toolkit designed to provide secure, high-performance primitives for modern systems, particularly those operating in distributed and edge environments. Its design emphasizes correctness, composability, and resistance to common implementation errors. The toolkit organizes cryptographic functionality along three main axes:
