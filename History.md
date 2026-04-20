@@ -1,7 +1,5 @@
 # History of Cryptography (Under Construction)
 
-**Albanese, Pedro F (2023).**
-
 Cryptography is an area of cryptology that studies and practices principles and techniques for secure communication in the presence of adversaries. But generally, cryptography refers to the construction and analysis of protocols that prevent third parties, or the public, from reading private messages.
 
 > "Lasciate ogni speranza, voi ch'entrate."
@@ -31,15 +29,15 @@ Post-Quantum Cryptography (PQC) represents the latest phase in cryptographic res
 ### Classical Cryptography
 
 #### 800 BC
-- **Scytale** – An ancient Spartan tool using a transposition cipher by wrapping a strip of parchment around a cylinder. [Test here.](#)
+- **Scytale** – An ancient Spartan tool using a transposition cipher by wrapping a strip of parchment around a cylinder.
 - **Transposition Ciphers** – Techniques that rearranged letters in the plaintext without altering the letters themselves.
 
 #### 500 BC
-- **Atbash Cipher** – A monoalphabetic cipher used in Hebrew; it applies a fixed reversal of the alphabet (e.g., A↔Z, B↔Y). [Test here.](#)
+- **Atbash Cipher** – A monoalphabetic cipher used in Hebrew; it applies a fixed reversal of the alphabet (e.g., A↔Z, B↔Y).
 - **Substitution Ciphers** – Techniques that replace each symbol in the plaintext with another symbol from the same alphabet, often based on a fixed or dynamic mapping.
 
 #### 200 BC
-- **Caesar Ciphers** – A simple shift cipher where letters are moved by a fixed number of positions in the alphabet. [Test here.](#)
+- **Caesar Ciphers** – A simple shift cipher where letters are moved by a fixed number of positions in the alphabet.
 
 #### 500 AD
 - **Zu Chongzhi** calculated pi as between 3.1415926 and 3.1415927 – While not cryptographic, this reflects early mathematical advancements crucial for future number theory.
@@ -51,7 +49,7 @@ Post-Quantum Cryptography (PQC) represents the latest phase in cryptographic res
 #### 850 AD
 - **Al-Kindi and the birth of cryptanalysis** – Introduced frequency analysis for breaking monoalphabetic ciphers.
 - **Al-Khwarizmi and the birth of algebra** – Established algebraic foundations, vital for modern cryptographic algorithms.
-- **Polyalphabetic Ciphers** – Use multiple substitution alphabets to disguise letter frequency. [Test here.](#)
+- **Polyalphabetic Ciphers** – Use multiple substitution alphabets to disguise letter frequency.
 - **Hindu-Arabic Decimal Numeral System** – Enabled positional arithmetic essential for cryptographic computation.
 
 #### 1474 AD
@@ -62,20 +60,20 @@ Post-Quantum Cryptography (PQC) represents the latest phase in cryptographic res
 - **Steganography** – The practice of concealing messages within non-secret text.
 
 #### 1553 AD
-- **Giovan Battista Bellaso: Vigenère Cipher** – A famous polyalphabetic cipher resistant to frequency analysis at the time. [Test here.](#)
+- **Giovan Battista Bellaso: Vigenère Cipher** – A famous polyalphabetic cipher resistant to frequency analysis at the time.
 
 #### 1605 AD
-- **Baconian Cipher (Steganography)** – Encoded plaintext into patterns of "A" and "B" representing binary structures. [Test here.](#)
+- **Baconian Cipher (Steganography)** – Encoded plaintext into patterns of "A" and "B" representing binary structures.
 
 #### 1776 AD
 - **Marie-Sophie Germain** – Contributed to number theory, which underpins many cryptographic systems.
 - **Number Theory** – The mathematical study of integers and primes, essential for RSA and ECC.
 
 #### 1795 AD
-- **Joseph-Louis de Lagrange** – Introduced the interpolation formula now bearing his name, foundational in numerical analysis and error correction codes. [Test here.](#)
+- **Joseph-Louis de Lagrange** – Introduced the interpolation formula now bearing his name, foundational in numerical analysis and error correction codes.
 
 #### 1920
-- **ChaoCipher** – A cipher machine that was kept secret until its algorithm was revealed in the 21st century. [Test here.](#)
+- **ChaoCipher** – A cipher machine that was kept secret until its algorithm was revealed in the 21st century.
 - **Enigma (Gestapo)** – Electro-mechanical rotor cipher machines used by Nazi Germany during WWII.
 
 #### 1933
@@ -123,7 +121,7 @@ Post-Quantum Cryptography (PQC) represents the latest phase in cryptographic res
 - **Adi Shamir: Identity-Based Cryptosystems and Signature Schemes (IBS/IBE Theory)**.
 
 #### 1985
-- **Tahir Al-Jamal: ElGamal Cryptosystem** – A public-key system based on discrete logarithms. [Test here.](#)
+- **Tahir Al-Jamal: ElGamal Cryptosystem** – A public-key system based on discrete logarithms.
 - **Neal Koblitz and Victor Miller: ECC and Koblitz Curves** – Introduced elliptic curve cryptography.
 - **ECDH: Elliptic Curve Diffie-Hellman** – A secure key exchange method using elliptic curves.
 - **Scalar Multiplication Algorithms** – Core operation in ECC, involving point addition and doubling.
@@ -136,7 +134,7 @@ Post-Quantum Cryptography (PQC) represents the latest phase in cryptographic res
 - **MULTI2 Block cipher (Hitachi) (Feistel Network)** – Used in Japanese broadcasting security.
 
 #### 1991
-- **Claus-Peter Schnorr: Schnorr Signatures** – A digital signature scheme based on discrete logarithms. [Test here.](#)
+- **Claus-Peter Schnorr: Schnorr Signatures** – A digital signature scheme based on discrete logarithms.
 - **DSA: Digital Signature Algorithm (NSA)** – U.S. government standard for digital signatures.
 - **ECDSA: Elliptic Curve Digital Signature Algorithm (NSA)** – A variant of DSA using ECC.
 - **IDEA: International Data Encryption Algorithm** – A block cipher resistant to differential cryptanalysis.
@@ -212,7 +210,7 @@ Post-Quantum Cryptography (PQC) represents the latest phase in cryptographic res
 - **Bitcoin (Satoshi Nakamoto)** – Introduced blockchain technology and decentralized trust using SHA-256 and ECDSA for transactions and consensus.
 
 #### 2013
-- **BignV1** – Belarusian Schnorr-like Statal Digital Signature Standard STB 34.101.45-2013. [See also.](#) [Test here.](#)
+- **BignV1** – Belarusian Schnorr-like Statal Digital Signature Standard STB 34.101.45-2013.
 - **Zcash protocol development begins** – Focused on adding Zero-Knowledge Proofs (zk-SNARKs) for private blockchain transactions.
 - **Curve448 (Goldilocks Curve)** – A high-security elliptic curve alternative to Curve25519 for ECDH and Ed448.
 - **Ed25519** – A digital signature scheme using Curve25519, optimized for speed and security with deterministic signatures.
