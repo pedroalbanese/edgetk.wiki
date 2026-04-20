@@ -61,7 +61,7 @@
 
 ---
 
-#### SECTION II — HASH FUNCTIONS AND MACs
+#### SECTION II — HASH FUNCTIONS, KDFs AND MACs
 
 **Art. 4º** Cryptographic hash functions are irreversible functions that map arbitrary input data to fixed-size outputs.
 
@@ -96,7 +96,7 @@
 
 ---
 
-**Art. 5º-A** Key Derivation Functions (KDFs) are cryptographic primitives that derive one or more secret keys from a master secret, a password, or a shared secret obtained through key agreement protocols.
+**Art. 6º** Key Derivation Functions (KDFs) are cryptographic primitives that derive one or more secret keys from a master secret, a password, or a shared secret obtained through key agreement protocols.
 
 § 1º KDFs are classified into two operational contexts:
 
@@ -129,7 +129,7 @@
 
 ### CHAPTER III — ASYMMETRIC CRYPTOGRAPHY
 
-**Art. 6º** Asymmetric cryptography is defined as the class of cryptographic mechanisms based on a pair of mathematically related keys.
+**Art. 7º** Asymmetric cryptography is defined as the class of cryptographic mechanisms based on a pair of mathematically related keys.
 
 § 1º The key pair consists of:
 
@@ -144,7 +144,7 @@
 
 #### SECTION I — DIGITAL SIGNATURES
 
-**Art. 7º** Digital signatures are asymmetric cryptographic mechanisms used to ensure authenticity, integrity, and non-repudiation of digital data.
+**Art. 8º** Digital signatures are asymmetric cryptographic mechanisms used to ensure authenticity, integrity, and non-repudiation of digital data.
 
 § 1º A digital signature is generated using a private key and verified using the corresponding public key.
 
@@ -164,7 +164,7 @@
 
 #### SECTION II — ELGAMAL KEY WRAPPING
 
-**Art. 8º** ElGamal key wrapping is an asymmetric encryption mechanism used to securely encapsulate symmetric cryptographic keys.
+**Art. 9º** ElGamal key wrapping is an asymmetric encryption mechanism used to securely encapsulate symmetric cryptographic keys.
 
 § 1º The process consists of:
 
@@ -182,7 +182,7 @@
 
 #### SECTION III — KEY AGREEMENT PROTOCOLS
 
-**Art. 9º** Key agreement protocols are asymmetric mechanisms used to derive shared secrets between parties over insecure channels.
+**Art. 10º** Key agreement protocols are asymmetric mechanisms used to derive shared secrets between parties over insecure channels.
 
 ---
 
@@ -221,6 +221,6 @@
 
 ## FINAL PROVISIONS
 
-**Art. 10º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
+**Art. 11º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
 
 § 1º Future extensions may include hybrid cryptographic systems, threat models, implementation guidelines, and key management policies.
