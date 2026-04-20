@@ -389,6 +389,4 @@
 
 § 2º Any proposed addition shall demonstrate resistance to known cryptanalytic attacks and provide clear security and performance trade-offs.
 
-§ 3º Deprecated primitives shall be removed from edgetk after a transition period of no less than two years from the date of deprecation notice.
-
 **Art. 16º** This Appendix enters into force upon its publication as part of the EDGE Toolkit Normative Codex.
