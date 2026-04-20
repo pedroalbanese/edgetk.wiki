@@ -144,13 +144,13 @@
   <li>shall be used with keys of at least the output size of the underlying hash function.</li>
 </ol>
 
-§ 2º **KMAC (Keccak Message Authentication Code)**:
+§ 2º **CMAC (Cipher-based Message Authentication Code)**:
 
 <ol type="I">
-  <li>based on the SHA-3 (Keccak) sponge function;</li>
-  <li>provides built-in keyed hashing without the HMAC construction overhead;</li>
-  <li>supports customizable output length and domain separation via customization strings;</li>
-  <li>approved for use with SHAKE128 and SHAKE256 as underlying functions.</li>
+  <li>based on a block cipher, operating in a mode similar to CBC-MAC but with improved security for variable-length messages;</li>
+  <li>uses the same block cipher keying material as the associated encryption operation when applicable;</li>
+  <li>approved for use with AES as the underlying block cipher (AES-CMAC);</li>
+  <li>provides authentication without requiring a hash function, suitable for hardware-constrained environments.</li>
 </ol>
 
 § 3º **BLAKE2 as a keyed hash**:
