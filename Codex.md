@@ -96,6 +96,37 @@
 
 ---
 
+**Art. 5º-A** Key Derivation Functions (KDFs) are cryptographic primitives that derive one or more secret keys from a master secret, a password, or a shared secret obtained through key agreement protocols.
+
+§ 1º KDFs are classified into two operational contexts:
+
+<ol type="I">
+  <li>key expansion KDFs, which derive multiple cryptographic keys from a single high-entropy secret;</li>
+  <li>password-based KDFs (PBKDFs), which derive keys from low-entropy passwords using stretching and salting techniques.</li>
+</ol>
+
+§ 2º A key derivation function shall satisfy the following properties:
+
+<ol type="I">
+  <li>pseudorandomness: the output bits are indistinguishable from random;</li>
+  <li>key independence: derived keys are cryptographically independent from one another;</li>
+  <li>preimage resistance: the input secret cannot be feasibly recovered from the output.</li>
+</ol>
+
+§ 3º KDFs are irreversible in the sense that the original master secret or password cannot be reconstructed from the derived key.
+
+§ 4º Common KDF constructions include HKDF for key expansion, and Argon2, scrypt, and PBKDF2 for password-based derivation.
+
+§ 5º The secure use of KDFs depends on the following requirements:
+
+<ol type="I">
+  <li>use of unique salts for each password-based derivation;</li>
+  <li>sufficient iteration counts or memory parameters to increase computational cost;</li>
+  <li>proper domain separation between different KDF invocations.</li>
+</ol>
+
+---
+
 ### CHAPTER III — ASYMMETRIC CRYPTOGRAPHY
 
 **Art. 6º** Asymmetric cryptography is defined as the class of cryptographic mechanisms based on a pair of mathematically related keys.
