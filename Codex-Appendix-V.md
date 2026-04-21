@@ -62,6 +62,8 @@
 
 <ol type="I">
   <li><strong>ECDSA (Elliptic Curve Digital Signature Algorithm)</strong>: a stochastic signature scheme based on ECDLP; approved with curves P-256, P-384, and others as specified in edgetk elliptic curve policy;</li>
+  <li><strong>SM2</strong>: a stochastic signature scheme based on ECDLP, standardized by the Chinese government (GM/T 0003-2012); approved for deployments requiring compliance with Chinese cryptographic standards, using the SM3 hash function and recommended curves such as sm2p256v1;</li>
+  <li><strong>GOST R 34.10-2012</strong>: a stochastic signature scheme based on ECDLP, standardized by the Russian government; approved for deployments requiring compliance with Russian cryptographic standards (GOST), using the Streebog hash function (GOST R 34.11-2012) and curves defined in GOST R 34.10-2012, including id-tc26-gost-3410-2012-256-paramSetA and id-tc26-gost-3410-2012-512-paramSetA;</li>
   <li><strong>Ed25519</strong>: a deterministic signature scheme based on Curve25519; approved as the default for general-purpose signing due to its high performance and security;</li>
   <li><strong>Ed448</strong>: a deterministic signature scheme based on Curve448; approved for high-security applications requiring 224-bit security level;</li>
   <li><strong>BLS (Boneh–Lynn–Shacham)</strong>: a deterministic signature scheme based on bilinear pairings; approved for applications requiring signature aggregation, such as blockchain consensus and threshold signatures.</li>
@@ -111,7 +113,8 @@
 
 <ol type="I">
   <li><strong>ECDSA</strong>: inherently stochastic, requiring a fresh random nonce per signature;</li>
-  <li><strong>RSA-PSS</strong>: uses a random salt for probabilistic signature generation;</li>
+  <li><strong>SM2</strong>: inherently stochastic, requiring a fresh random nonce per signature;</li>
+  <li><strong>GOST R 34.10-2012</strong>: inherently stochastic, requiring a fresh random nonce per signature;</li>
 </ol>
 
 § 4º Stochastic signatures shall only be used when:
