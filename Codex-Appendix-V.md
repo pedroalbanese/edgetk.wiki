@@ -64,7 +64,7 @@
   <li><strong>ECDSA (Elliptic Curve Digital Signature Algorithm)</strong>: a stochastic signature scheme based on ECDLP; approved with curves P-256, P-384, and others as specified in edgetk elliptic curve policy;</li>
   <li><strong>Ed25519</strong>: a deterministic signature scheme based on Curve25519; approved as the default for general-purpose signing due to its high performance and security;</li>
   <li><strong>Ed448</strong>: a deterministic signature scheme based on Curve448; approved for high-security applications requiring 224-bit security level;</li>
-  <li><strong>BLS (Boneh–Lynn–Shacham)</strong>: a stochastic signature scheme based on bilinear pairings; approved for applications requiring signature aggregation, such as blockchain consensus and threshold signatures.</li>
+  <li><strong>BLS (Boneh–Lynn–Shacham)</strong>: a deterministic signature scheme based on bilinear pairings; approved for applications requiring signature aggregation, such as blockchain consensus and threshold signatures.</li>
 </ol>
 
 ---
@@ -88,10 +88,9 @@
 <ol type="I">
   <li><strong>Ed25519</strong>: the default deterministic signature scheme, using SHA-512 as the deterministic nonce generator;</li>
   <li><strong>Ed448</strong>: deterministic signature scheme using SHAKE256 as the deterministic nonce generator;</li>
+  <li><strong>BLS (Boneh–Lynn–Shacham)</strong>: deterministic signature scheme based on bilinear pairings, with no randomness in the signing process; approved for applications requiring signature aggregation;</li>
   <li><strong>RSA-PSS</strong> (when configured deterministically): although typically randomized, RSA-PSS may be used deterministically by fixing the salt to a constant value.</li>
 </ol>
-
-§ 4º Deterministic signatures shall be used as the **default choice** in edgetk unless a specific use case requires stochastic signatures.
 
 ---
 
@@ -114,7 +113,6 @@
 <ol type="I">
   <li><strong>ECDSA</strong>: inherently stochastic, requiring a fresh random nonce per signature;</li>
   <li><strong>RSA-PSS</strong>: uses a random salt for probabilistic signature generation;</li>
-  <li><strong>BLS</strong>: stochastic due to random contributions in the signing process.</li>
 </ol>
 
 § 4º Stochastic signatures shall only be used when:
