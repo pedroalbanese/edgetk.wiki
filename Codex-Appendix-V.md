@@ -204,6 +204,15 @@
   <li>approved for high-performance IBS deployments.</li>
 </ol>
 
+§ 4º **SM9 (Chinese National Standard GM/T 0044-2016)** :
+
+<ol type="I">
+  <li>an Identity-Based Cryptographic standard established by the Chinese government, covering both encryption and signatures;</li>
+  <li>based on bilinear pairings on elliptic curves;</li>
+  <li>stochastic signature scheme requiring random nonces;</li>
+  <li>approved for deployments requiring compliance with Chinese IBS standards, using the SM3 hash function and recommended pairing-friendly curves.</li>
+</ol>
+
 ---
 
 #### SECTION II — IBS SECURITY REQUIREMENTS
