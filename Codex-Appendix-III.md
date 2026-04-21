@@ -143,140 +143,39 @@
 
 **Art. 7º** The edgetk shall implement Authenticated Encryption with Associated Data (AEAD) for all bulk encryption operations. AEAD provides confidentiality, integrity, and authenticity in a single integrated mechanism.
 
-§ 1º The following AEAD constructions are approved for use in edgetk, covering both block cipher-based and stream cipher-based designs.
-
----
-
-#### SECTION I — AES-GCM
-
-**Art. 8º** AES-GCM is an AEAD mode based on the Advanced Encryption Standard (AES) block cipher operating in Galois/Counter Mode.
-
-§ 1º AES-GCM combines:
+§ 1º The following AEAD constructions are approved for use in edgetk, covering both block cipher-based and stream cipher-based designs:
 
 <ol type="I">
-  <li>AES in CTR mode for confidentiality, converting the block cipher into a stream cipher;</li>
-  <li>Galois Message Authentication Code (GMAC) for integrity and authenticity.</li>
+  <li><strong>AES-GCM</strong>: an AEAD mode based on the Advanced Encryption Standard (AES) block cipher operating in Galois/Counter Mode. It combines AES in CTR mode for confidentiality with GMAC for integrity. AES-GCM offers high performance on hardware with AES and carryless multiplication instructions, supports parallelizable encryption and authentication, and requires unique IVs for each encryption operation with the same key. Keys shall be rotated after a maximum of 2³² encryptions.</li>
+
+  <li><strong>ChaCha20-Poly1305</strong>: an AEAD construction combining the ChaCha20 stream cipher with the Poly1305 message authentication code. ChaCha20 generates a pseudorandom keystream using a 256-bit key and a 96-bit nonce. This mode offers high performance in software without special hardware instructions, resists timing side-channel attacks due to its use of only additions, rotations, and XOR operations, and requires unique nonces for each encryption operation.</li>
+
+  <li><strong>Ascon</strong>: a family of lightweight authenticated encryption algorithms based on the sponge construction. Ascon is characterized by low memory footprint requiring minimal RAM and ROM, high performance on resource-constrained devices including microcontrollers and embedded systems, and resistance to side-channel attacks. Ascon was selected as the standard for lightweight cryptography by the National Institute of Standards and Technology (NIST) and is approved for use in edgetk for resource-constrained environments where AES-GCM or ChaCha20-Poly1305 may be impractical.</li>
+
+  <li><strong>Kuznechik-MGM</strong>: an AEAD mode combining the Kuznechik block cipher (GOST R 34.12-2015) with the Multilinear Galois Mode (MGM) of operation. Kuznechik is a 128-bit block cipher defined by the Russian federal standard. MGM is an authenticated encryption mode based on counter mode with a polynomial hash function similar to GCM. This mode offers parallelizable encryption and decryption, support for associated data, and compliance with Russian cryptographic standards. Kuznechik-MGM is approved for use in edgetk exclusively for deployments requiring compliance with GOST standards.</li>
+
+  <li><strong>SM4</strong>: a 128-bit block cipher standardized by the Chinese government (GB/T 32907-2016). When used in an AEAD mode such as GCM or CCM, SM4 provides authenticated encryption for deployments requiring compliance with Chinese cryptographic standards. SM4 is approved for use in edgetk with approved AEAD modes, using the SM3 hash function for key derivation when applicable.</li>
+
+  <li><strong>Curupira-LETTERSOUP</strong>: an AEAD construction based on the Curupira block cipher operating in LETTERSOUP mode. Curupira is a Brazilian block cipher designed for flexible and secure bulk encryption. LETTERSOUP is an authenticated encryption mode that provides confidentiality, integrity, and authenticity in a single integrated mechanism. This construction is approved for general-purpose bulk encryption in edgetk, particularly for deployments requiring compliance with Brazilian cryptographic standards.</li>
 </ol>
 
-§ 2º AES-GCM provides the following characteristics:
-
-<ol type="I">
-  <li>high performance, particularly on hardware with AES and carryless multiplication instructions;</li>
-  <li>parallelizable encryption and authentication;</li>
-  <li>support for associated data that is authenticated but not encrypted.</li>
-</ol>
-
-§ 3º Security requirements for AES-GCM:
-
-<ol type="I">
-  <li>the IV shall be unique for each encryption operation with the same key;</li>
-  <li>IVs shall not repeat; repetition catastrophically compromises security;</li>
-  <li>the key shall be rotated after a maximum of 2³² encryptions.</li>
-</ol>
-
-§ 4º AES-GCM is approved for general-purpose bulk encryption in edgetk.
-
----
-
-#### SECTION II — ChaCha20-Poly1305
-
-**Art. 9º** ChaCha20-Poly1305 is an AEAD construction combining the ChaCha20 stream cipher with the Poly1305 message authentication code.
-
-§ 1º ChaCha20-Poly1305 consists of:
-
-<ol type="I">
-  <li>ChaCha20, a stream cipher that generates a pseudorandom keystream using a 256-bit key and a 96-bit nonce;</li>
-  <li>Poly1305, a high-speed polynomial-based message authentication code.</li>
-</ol>
-
-§ 2º ChaCha20-Poly1305 provides the following characteristics:
-
-<ol type="I">
-  <li>high performance in software without special hardware instructions;</li>
-  <li>resistance to timing side-channel attacks due to its design using only additions, rotations, and XOR operations;</li>
-  <li>simplicity of implementation with reduced risk of implementation errors.</li>
-</ol>
-
-§ 3º Security requirements for ChaCha20-Poly1305:
-
-<ol type="I">
-  <li>the nonce shall be unique for each encryption operation with the same key;</li>
-  <li>nonce reuse compromises security in a similar manner to AES-GCM.</li>
-</ol>
-
-§ 4º ChaCha20-Poly1305 is approved for general-purpose bulk encryption in edgetk, particularly recommended for software-only implementations without hardware acceleration.
-
----
-
-#### SECTION III — Ascon
-
-**Art. 10º** Ascon is a family of lightweight authenticated encryption algorithms designed for constrained environments.
-
-§ 1º Ascon is characterized by:
-
-<ol type="I">
-  <li>a sponge-based construction that can operate as both a block cipher-like and stream cipher-like design;</li>
-  <li>low memory footprint, requiring minimal RAM and ROM;</li>
-  <li>high performance on resource-constrained devices including microcontrollers and embedded systems;</li>
-  <li>resistance to side-channel attacks.</li>
-</ol>
-
-§ 2º Ascon is particularly suitable for:
-
-<ol type="I">
-  <li>Internet of Things (IoT) devices;</li>
-  <li>edge computing nodes with limited resources;</li>
-  <li>wireless sensor networks;</li>
-  <li>embedded systems without dedicated cryptographic hardware.</li>
-</ol>
-
-§ 3º Ascon was selected as the standard for lightweight cryptography by the National Institute of Standards and Technology (NIST).
-
-§ 4º Ascon is approved for use in edgetk for resource-constrained environments where AES-GCM or ChaCha20-Poly1305 may be impractical.
-
----
-
-#### SECTION IV — Kuznechik-MGM
-
-**Art. 11º** Kuznechik-MGM is an AEAD mode combining the Kuznechik block cipher (GOST R 34.12-2015) with the Multilinear Galois Mode (MGM) of operation.
-
-§ 1º Kuznechik-MGM consists of:
-
-<ol type="I">
-  <li>Kuznechik, a 128-bit block cipher defined by the Russian federal standard;</li>
-  <li>MGM, an authenticated encryption mode based on counter mode with a polynomial hash function similar to GCM.</li>
-</ol>
-
-§ 2º Kuznechik-MGM provides the following characteristics:
-
-<ol type="I">
-  <li>parallelizable encryption and decryption;</li>
-  <li>support for associated data;</li>
-  <li>compliance with Russian cryptographic standards for regulated environments.</li>
-</ol>
-
-§ 3º Security requirements for Kuznechik-MGM:
-
-<ol type="I">
-  <li>the nonce shall be unique for each encryption operation with the same key;</li>
-  <li>the same nonce shall not be reused for different plaintexts.</li>
-</ol>
-
-§ 4º Kuznechik-MGM is approved for use in edgetk exclusively for deployments requiring compliance with GOST standards. For general-purpose applications, AES-GCM or ChaCha20-Poly1305 are preferred.
+§ 2º All approved AEAD modes require unique nonces or initialization vectors for each encryption operation performed with the same key. Reuse of nonces compromises security across all modes.
 
 ---
 
 ### CHAPTER VI — COMPARATIVE GUIDELINES
 
-**Art. 12º** The selection of the appropriate bulk encryption mechanism in edgetk shall follow these normative guidelines.
+**Art. 8º** The selection of the appropriate bulk encryption mechanism in edgetk shall follow these normative guidelines.
 
 § 1º **Block cipher vs. stream cipher selection**:
 
 <ol type="I">
-  <li>use block cipher-based AEAD (AES-GCM) when hardware acceleration is available and maximum performance is required;</li>
+  <li>use block cipher-based AEAD (AES-GCM, Kuznechik-MGM, SM4-AEAD, Curupira-LETTERSOUP) when hardware acceleration is available and maximum performance is required;</li>
   <li>use stream cipher-based AEAD (ChaCha20-Poly1305) for software implementations without hardware acceleration or when resistance to timing attacks is critical;</li>
   <li>use lightweight AEAD (Ascon) for resource-constrained embedded devices;</li>
-  <li>use Kuznechik-MGM only when regulatory compliance with Russian standards is mandatory.</li>
+  <li>use Kuznechik-MGM only when regulatory compliance with Russian standards is mandatory;</li>
+  <li>use SM4 only when regulatory compliance with Chinese standards is required;</li>
+  <li>use Curupira-LETTERSOUP when regulatory compliance with Brazilian standards is required or as a general-purpose alternative.</li>
 </ol>
 
 § 2º **Performance characteristics summary**:
@@ -285,14 +184,16 @@
   <li>AES-GCM: fastest on hardware with AES-NI and CLMUL instructions;</li>
   <li>ChaCha20-Poly1305: fastest in software on general-purpose CPUs;</li>
   <li>Ascon: lowest memory footprint and suitable for 8-bit and 16-bit microcontrollers;</li>
-  <li>Kuznechik-MGM: comparable performance to AES-GCM on hardware supporting the Kuznechik cipher.</li>
+  <li>Kuznechik-MGM: comparable performance to AES-GCM on hardware supporting the Kuznechik cipher;</li>
+  <li>SM4: comparable performance to AES on hardware supporting SM4 instructions;</li>
+  <li>Curupira-LETTERSOUP: optimized for Brazilian regulatory environments with performance comparable to AES-GCM.</li>
 </ol>
 
 § 3º **Security characteristics summary**:
 
 <ol type="I">
-  <li>all four approved AEAD modes provide strong confidentiality, integrity, and authenticity when used correctly;</li>
-  <li>all four require unique nonces per encryption operation with the same key;</li>
+  <li>all six approved AEAD modes provide strong confidentiality, integrity, and authenticity when used correctly;</li>
+  <li>all six require unique nonces per encryption operation with the same key;</li>
   <li>none of the approved modes are known to be vulnerable to practical cryptanalytic attacks when properly implemented.</li>
 </ol>
 
@@ -300,7 +201,7 @@
 
 ### CHAPTER VII — PROHIBITED AND DEPRECATED MECHANISMS
 
-**Art. 13º** The following bulk encryption mechanisms are expressly prohibited or deprecated in edgetk.
+**Art. 9º** The following bulk encryption mechanisms are expressly prohibited or deprecated in edgetk.
 
 § 1º **Prohibited mechanisms**:
 
@@ -322,10 +223,10 @@
 
 ### CHAPTER VIII — FINAL PROVISIONS
 
-**Art. 14º** This Appendix may be extended to include additional AEAD modes, block ciphers, or stream ciphers, provided they conform to the classification framework established in this Appendix and the General Codex.
+**Art. 10º** This Appendix may be extended to include additional AEAD modes, block ciphers, or stream ciphers, provided they conform to the classification framework established in this Appendix and the General Codex.
 
-§ 1º Future extensions may include modes such as CCM, OCB, EAX, or SIV.
+§ 1º Future extensions may include modes such as CCM, OCB, or XChaCha20-Poly1305.
 
 § 2º Any proposed addition shall demonstrate resistance to known cryptanalytic attacks and provide clear performance and security trade-offs.
 
-**Art. 15º** This Appendix enters into force upon its publication as part of the EDGE Toolkit Normative Codex.
+**Art. 11º** This Appendix enters into force upon its publication as part of the EDGE Toolkit Normative Codex.
