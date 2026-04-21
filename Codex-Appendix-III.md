@@ -172,10 +172,9 @@
 <ol type="I">
   <li>use block cipher-based AEAD (AES-GCM, Kuznechik-MGM, SM4-AEAD, Curupira-LETTERSOUP) when hardware acceleration is available and maximum performance is required;</li>
   <li>use stream cipher-based AEAD (ChaCha20-Poly1305) for software implementations without hardware acceleration or when resistance to timing attacks is critical;</li>
-  <li>use lightweight AEAD (Ascon) for resource-constrained embedded devices;</li>
+  <li>use lightweight AEAD (Ascon or Curupira-LETTERSOUP) for resource-constrained embedded devices;</li>
   <li>use Kuznechik-MGM only when regulatory compliance with Russian standards is mandatory;</li>
   <li>use SM4 only when regulatory compliance with Chinese standards is required;</li>
-  <li>use Curupira-LETTERSOUP when regulatory compliance with Brazilian standards is required or as a general-purpose alternative.</li>
 </ol>
 
 § 2º **Performance characteristics summary**:
@@ -186,7 +185,6 @@
   <li>Ascon: lowest memory footprint and suitable for 8-bit and 16-bit microcontrollers;</li>
   <li>Kuznechik-MGM: comparable performance to AES-GCM on hardware supporting the Kuznechik cipher;</li>
   <li>SM4: comparable performance to AES on hardware supporting SM4 instructions;</li>
-  <li>Curupira-LETTERSOUP: optimized for Brazilian regulatory environments with performance comparable to AES-GCM.</li>
 </ol>
 
 § 3º **Security characteristics summary**:
