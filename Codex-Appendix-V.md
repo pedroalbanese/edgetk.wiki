@@ -186,14 +186,14 @@
   <li>available in deterministic and stochastic variants; deterministic recommended.</li>
 </ol>
 
-§ 2º **FN-DSA (Falcon)** :
+§ 2º **LMS (Leighton-Micali Signature)** :
 
 <ol type="I">
-  <li>based on the NTRU lattice problem;</li>
-  <li>offers smaller signatures than ML-DSA (approximately 0.6-1.2 KB);</li>
-  <li>uses a Fast Fourier Transform (FFT) for efficient operations;</li>
-  <li>more complex to implement securely, requiring careful constant-time coding;</li>
-  <li>approved for applications where signature size is critical.</li>
+  <li>a stateful hash-based signature scheme standardized in RFC 8554;</li>
+  <li>based solely on cryptographic hash functions, with no number-theoretic assumptions;</li>
+  <li>provides post-quantum security with well-understood security proofs;</li>
+  <li>requires careful state management: each private key shall be used exactly once to prevent security loss;</li>
+  <li>approved for applications where stateful signatures can be safely managed, such as firmware signing and code signing.</li>
 </ol>
 
 § 3º **SLH-DSA (Stateless Hash-Based Digital Signature Algorithm, formerly SPHINCS+)** :
@@ -280,7 +280,7 @@
   <li>messages shall be hashed before signing using an approved hash function (SHA-256, SHA-512, or SHA-3).</li>
 </ol>
 
-§ 2º **For stochastic signatures (ECDSA, BLS)** :
+§ 2º **For stochastic signatures (ECDSA, SM2)** :
 
 <ol type="I">
   <li>nonces shall be generated using a CSPRNG with sufficient entropy;</li>
