@@ -219,8 +219,114 @@
 
 ---
 
-## FINAL PROVISIONS
+### CHAPTER IV — PKI AND IBE COMPARISON
 
-**Art. 11º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
+**Art. 11º** Public Key Infrastructure (PKI) and Identity-Based Encryption Key Management System (IBE KMS) represent two distinct paradigms for key management in asymmetric cryptography, each with specific architectural choices, trust models, and operational requirements.
+
+§ 1º PKI is defined as the set of policies, roles, and procedures required to create, manage, distribute, use, store, and revoke digital certificates based on the X.509 standard, as established in Appendix I.
+
+§ 2º IBE KMS is defined as the set of entities, protocols, and secure channels responsible for the generation, distribution, storage, and revocation of identity-based private keys, as established in Appendix II.
+
+---
+
+#### SECTION I — ARCHITECTURAL DIFFERENCES
+
+**Art. 12º** The fundamental architectural distinction between PKI and IBE KMS lies in how public keys are bound to identities.
+
+§ 1º In PKI:
+
+<ol type="I">
+  <li>public keys are randomly generated and then bound to identities through digitally signed certificates issued by a Certificate Authority (CA);</li>
+  <li>certificates must be distributed, stored, and verified by relying parties;</li>
+  <li>revocation is managed through Certificate Revocation Lists (CRL) or OCSP.</li>
+</ol>
+
+§ 2º In IBE KMS:
+
+<ol type="I">
+  <li>public keys are derived directly from identity strings using system public parameters;</li>
+  <li>no certificates are required; any party can encrypt using only the recipient's identity;</li>
+  <li>revocation is managed through identity status directories published by the Public Parameter Server (PPS).</li>
+</ol>
+
+---
+
+#### SECTION II — TRUST MODEL DIFFERENCES
+
+**Art. 13º** PKI and IBE KMS embody fundamentally different trust models.
+
+§ 1º PKI trust model:
+
+<ol type="I">
+  <li>decentralized trust: multiple CAs may operate independently;</li>
+  <li>relying parties must trust the CA that issued the certificate;</li>
+  <li>the CA does not hold user private keys and cannot impersonate users;</li>
+  <li>non-repudiation is supported as private keys are under exclusive user control.</li>
+</ol>
+
+§ 2º IBE KMS trust model:
+
+<ol type="I">
+  <li>centralized trust: a single Private Key Generator (PKG) or a threshold set of PKGs holds the master secret;</li>
+  <li>relying parties must trust the PKG to not forge signatures or decrypt messages;</li>
+  <li>the PKG can derive any user's private key, creating inherent key escrow;</li>
+  <li>non-repudiation is limited as the PKG can produce valid signatures for any identity.</li>
+</ol>
+
+§ 3º Threshold IBE mitigates centralization by distributing the PKG across multiple independent servers, requiring collaboration of at least a minimum number of servers to derive any user private key.
+
+---
+
+#### SECTION III — OPERATIONAL DIFFERENCES
+
+**Art. 14º** The operational characteristics of PKI and IBE KMS differ significantly in deployment, management, and scalability.
+
+| Criterion | PKI (X.509) | IBE KMS |
+|-----------|-------------|---------|
+| Public key distribution | Certificates (out-of-band or directory) | Identity string (implicit) |
+| Private key distribution | User generates locally or receives securely | PKG generates and delivers securely via RA |
+| Key revocation | CRL or OCSP | Identity status directory (PPS) |
+| Infrastructure components | CA, RA, Repository, CRL issuer | PKG, RA, PPS, User Terminal |
+| Certificate/Key size | Larger (certificates include metadata) | Smaller (just the private key) |
+| Suitable for | Open systems, public internet, e-commerce | Closed systems, email, IoT, enterprise |
+| Scalability | O(n) certificate distribution | O(1) parameter distribution |
+
+---
+
+#### SECTION IV — SELECTION GUIDELINES
+
+**Art. 15º** The selection between PKI and IBE KMS in edgetk deployments shall follow these normative guidelines.
+
+§ 1º **Use PKI when**:
+
+<ol type="I">
+  <li>non-repudiation and absence of key escrow are legal or operational requirements;</li>
+  <li>interoperability with existing X.509-based systems (TLS, S/MIME, code signing) is required;</li>
+  <li>decentralized trust among multiple independent parties is necessary;</li>
+  <li>certificate transparency and auditability are required.</li>
+</ol>
+
+§ 2º **Use IBE KMS when**:
+
+<ol type="I">
+  <li>simplified key management and reduced infrastructure complexity are priorities;</li>
+  <li>encryption is performed by users who do not have prior access to recipient public keys;</li>
+  <li>closed ecosystems with centralized trust are acceptable (e.g., enterprise, government, military);</li>
+  <li>low-latency, low-bandwidth environments benefit from certificate-less operation.</li>
+</ol>
+
+§ 3º **Use Threshold IBE when**:
+
+<ol type="I">
+  <li>the centralized trust of single-PKG IBE is unacceptable;</li>
+  <li>distributed trust among multiple independent servers is required;</li>
+  <li>resilience against single-point compromise or failure is necessary.</li>
+</ol>
+
+---
+
+### CHAPTER V — FINAL PROVISIONS
+
+**Art. 16º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
 
 § 1º Future extensions may include hybrid cryptographic systems, threat models, implementation guidelines, and key management policies.
