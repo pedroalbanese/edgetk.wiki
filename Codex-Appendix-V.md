@@ -41,7 +41,7 @@
   <li><strong>ElGamal Signature Scheme</strong>: the foundational discrete-logarithm signature scheme; stochastic.</li>
 </ol>
 
-§ 3º Classical signatures are **deprecated** in edgetk for new deployments, except for legacy compatibility. RSA with appropriate key lengths (minimum 2048 bits) and DSA (minimum 2048-bit group) may be used only when interoperability with legacy systems is required.
+§ 3º Classical signatures are **deprecated** in edgetk for new deployments, except for legacy compatibility. RSA with appropriate key lengths (minimum 3072 bits) may be used only when interoperability with legacy systems is required.
 
 ---
 
