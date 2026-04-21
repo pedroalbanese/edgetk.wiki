@@ -8,6 +8,7 @@
   - [Appendix II](Codex-Appendix-II) – Identity-Based Cryptography — IBE, Threshold IBE, and Key Management
   - [Appendix III](Codex-Appendix-III) – Bulk Encryption — Block Ciphers, Stream Ciphers, and AEAD Modes
   - [Appendix IV](Codex-Appendix-IV) – Hash Functions, MACs, KDFs, and Password Hashing Schemes (PHS)
+  - [Appendix V](Codex-Appendix-V) – Digital Signatures — Classical, Modern, Post-Quantum Schemes
 - [History](History) – History of Cryptography 
 ### Abstract
 
