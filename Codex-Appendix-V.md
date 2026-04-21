@@ -89,7 +89,6 @@
   <li><strong>Ed25519</strong>: the default deterministic signature scheme, using SHA-512 as the deterministic nonce generator;</li>
   <li><strong>Ed448</strong>: deterministic signature scheme using SHAKE256 as the deterministic nonce generator;</li>
   <li><strong>BLS (Boneh–Lynn–Shacham)</strong>: deterministic signature scheme based on bilinear pairings, with no randomness in the signing process; approved for applications requiring signature aggregation;</li>
-  <li><strong>RSA-PSS</strong> (when configured deterministically): although typically randomized, RSA-PSS may be used deterministically by fixing the salt to a constant value.</li>
 </ol>
 
 ---
