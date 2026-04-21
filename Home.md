@@ -9,6 +9,7 @@
   - [Appendix III](Codex-Appendix-III) – Bulk Encryption — Block Ciphers, Stream Ciphers, and AEAD Modes
   - [Appendix IV](Codex-Appendix-IV) – Hash Functions, MACs, KDFs, and Password Hashing Schemes (PHS)
   - [Appendix V](Codex-Appendix-V) – Digital Signatures — Classical, Modern, Post-Quantum Schemes
+  - [Appendix VI](Codex-Appendix-VI) – Asymmetric Encryption — Classical, Modern, Post-Quantum Schemes
 - [History](History) – History of Cryptography 
 ### Abstract
 
