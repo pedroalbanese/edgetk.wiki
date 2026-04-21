@@ -127,6 +127,32 @@
 
 ---
 
+#### SECTION III — EVIDENCES OF SYMMETRIC CLASSIFICATION
+
+**Art. 6º-A** The classification of Hash Functions, Message Authentication Codes (MACs), and Key Derivation Functions (KDFs) as symmetric cryptographic primitives is supported by the following evidences.
+
+§ 1º Unlike asymmetric cryptography, which relies on distinct public and private key pairs, these primitives operate under a single secret key model (keyed operations) or no key at all (unkeyed hashes), and do not involve public key distribution.
+
+§ 2º The irreversible nature of these primitives, while distinct from reversible bulk encryption, does not place them in the asymmetric domain, as they lack the mathematical structure of trapdoor functions (e.g., integer factorization or discrete logarithms) that characterize public-key systems.
+
+§ 3º The following cryptographic constructions explicitly demonstrate the symmetric classification:
+
+<ol type="I">
+  <li><strong>ZUC-128 and ZUC-256</strong>: stream ciphers standardized by the Chinese government (GM/T 0001-2012). ZUC includes a built-in MAC component (ZUC-MAC) that operates using the same keystream and secret key, clearly illustrating the transition between bulk encryption (reversible) and authentication (irreversible) within the symmetric domain.</li>
+
+  <li><strong>Skein and Threefish</strong>: Skein is a cryptographic hash function family submitted to the NIST SHA-3 competition, built upon the Threefish block cipher. Threefish is a symmetric block cipher, and Skein operates as a keyed hash (MAC) when a key is provided. This direct construction of a hash and MAC from a symmetric block cipher demonstrates that hash functions and MACs are fundamentally symmetric primitives, not asymmetric ones.</li>
+
+  <li><strong>CMAC (Cipher-based Message Authentication Code)</strong>: a MAC algorithm that uses a symmetric block cipher (e.g., AES) as its underlying primitive. CMAC is defined in NIST SP 800-38B and operates with the same secret key used for encryption. This construction provides clear evidence that MACs belong to symmetric cryptography, as they are directly built from symmetric block ciphers without any public-key operation.</li>
+
+  <li><strong>Whirlpool and Streebog</strong>: cryptographic hash functions that are explicit constructions of the Miyaguchi–Preneel compression function. Both are built directly from a dedicated 512-bit symmetric block cipher: Whirlpool uses the Whirlpool block cipher (a modified AES-like design), and Streebog (GOST R 34.11-2012) uses a 512-bit block cipher designated as K uznechik or its internal cipher. The Miyaguchi–Preneel construction takes a block cipher and transforms it into a compression function for a hash algorithm, demonstrating that these hash functions are fundamentally symmetric primitives derived from block ciphers. This provides direct evidence that hash functions belong to symmetric cryptography, as they are constructed from symmetric building blocks without any public-key operation.</li>
+</ol>
+
+§ 4º Furthermore, Key Derivation Functions (KDFs) such as HKDF are constructed from HMAC, which itself is built from symmetric hash functions. Password-based KDFs (Argon2, scrypt, PBKDF2) operate on shared secrets (passwords) and do not involve public-key mathematics. This chain of constructions consistently traces back to symmetric primitives.
+
+§ 5º Therefore, for the purposes of the classification established in Art. 1º, § 2º, hash functions, MACs, and KDFs shall be considered part of **Symmetric Cryptography** (Chapter II), as they operate under a single secret key model (or no key) and do not employ public-private key pairs.
+
+---
+
 ### CHAPTER III — ASYMMETRIC CRYPTOGRAPHY
 
 **Art. 7º** Asymmetric cryptography is defined as the class of cryptographic mechanisms based on a pair of mathematically related keys.
