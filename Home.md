@@ -15,7 +15,7 @@ EDGE Toolkit is a cryptographic toolkit designed to provide secure, high-perform
 
 - Key model: symmetric vs. asymmetric
 - Reversibility: whether original data can be recovered
-- Security objective: confidentiality, integrity, authentication, or key agreement
+- Security objective: confidentiality, integrity, authentication, or key agreement/derivation
 
 By structuring cryptographic primitives in this way, edgetk aims to make correct usage more intuitive while reducing the likelihood of misuse.
 
