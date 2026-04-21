@@ -13,7 +13,7 @@
 <ol type="I">
   <li>the key model, distinguishing symmetric and asymmetric cryptography;</li>
   <li>the reversibility of operations, indicating whether original data can be recovered;</li>
-  <li>the security objective, including confidentiality, integrity, authentication, and key agreement.</li>
+  <li>the security objective, including confidentiality, integrity, authentication, key agreement, and key derivation, including key expansion and password-based derivation.</li>
 </ol>
 
 § 3º This structure is intended to reduce misuse and improve the correctness of cryptographic implementations.
