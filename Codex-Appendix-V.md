@@ -204,15 +204,6 @@
   <li>approved for high-performance IBS deployments.</li>
 </ol>
 
-§ 4º **Sakai–Kasahara IBS (Ryuichi Sakai and Masao Kasahara, 2003)** :
-
-<ol type="I">
-  <li>based on the Sakai–Kasahara IBE framework;</li>
-  <li>provides efficient key extraction and signature generation;</li>
-  <li>stochastic signature scheme requiring random nonces;</li>
-  <li>approved for deployments already using Sakai–Kasahara IBE.</li>
-</ol>
-
 ---
 
 #### SECTION II — IBS SECURITY REQUIREMENTS
