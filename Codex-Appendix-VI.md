@@ -85,7 +85,7 @@
   <li><strong>ECDH (Elliptic Curve Diffie-Hellman)</strong>: based on the elliptic curve discrete logarithm problem; approved with curves P-256, P-384, and others as specified in edgetk elliptic curve policy;</li>
   <li><strong>X25519</strong>: optimized ECDH based on Curve25519; provides 128-bit security; approved as the default key agreement mechanism in edgetk;</li>
   <li><strong>X448</strong>: optimized ECDH based on Curve448; provides 224-bit security; approved for high-security applications requiring stronger security than X25519;</li>
-  <li><strong>VKO (Vycislenie Obshchego Klyucha)</strong>: Russian standardized key agreement protocol defined in GOST R 34.10-2012; approved exclusively for deployments requiring compliance with Russian cryptographic standards.</li>
+  <li><strong>VKO (Vyrabotka Klyucha Obshchego)</strong>: Russian standardized key agreement protocol defined in GOST R 34.10-2012; approved exclusively for deployments requiring compliance with Russian cryptographic standards.</li>
 </ol>
 
 ---
