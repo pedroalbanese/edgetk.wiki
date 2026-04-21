@@ -109,7 +109,7 @@
 <ol type="I">
   <li><strong>Boneh–Franklin IBE (Dan Boneh and Matt Franklin, 2001)</strong>: the first practical IBE scheme, based on bilinear pairings; proven secure in the random oracle model under the Bilinear Diffie-Hellman (BDH) assumption; approved for general-purpose IBE deployments;</li>
   <li><strong>Boneh–Boyen IBE (Dan Boneh and Xavier Boyen, 2004)</strong>: an IBE scheme proven secure in the standard model (without random oracles) under the Decisional Bilinear Diffie-Hellman (DBDH) assumption; approved for applications requiring security in the standard model;</li>
-  <li><strong>Sakai–Kasahara IBE (Ryuichi Sakai and Masao Kasahara, 2003)</strong>: an efficient IBE scheme based on bilinear pairings, known for its simplicity and performance; forms the basis for Sakai–Kasahara IBS; approved for performance-critical IBE deployments and when combined with Sakai–Kasahara IBS;</li>
+  <li><strong>Sakai–Kasahara IBE (Ryuichi Sakai and Masao Kasahara, 2003)</strong>: an efficient IBE scheme based on bilinear pairings, known for its simplicity and performance; approved for performance-critical IBE deployments and when combined with other IBS;</li>
   <li><strong>SM9 (Chinese National Standard GM/T 0044-2016)</strong>: an Identity-Based Cryptographic standard established by the Chinese government, covering both encryption and signatures; based on bilinear pairings; approved for deployments requiring compliance with Chinese IBE standards, using the SM3 hash function.</li>
 </ol>
 
@@ -200,7 +200,7 @@
 <ol type="I">
   <li>use <strong>Boneh–Franklin</strong> for general-purpose IBE deployments where random oracle security is acceptable;</li>
   <li>use <strong>Boneh–Boyen</strong> when security in the standard model (without random oracles) is required;</li>
-  <li>use <strong>Sakai–Kasahara</strong> for performance-critical deployments and when combined with Sakai–Kasahara IBS;</li>
+  <li>use <strong>Sakai–Kasahara</strong> for performance-critical deployments and when combined with other IBS;</li>
   <li>use <strong>SM9</strong> exclusively for deployments requiring compliance with Chinese cryptographic standards.</li>
 </ol>
 
