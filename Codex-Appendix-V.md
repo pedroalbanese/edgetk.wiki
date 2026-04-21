@@ -81,7 +81,7 @@
   <li>reproducibility enables deterministic verification and testing.</li>
 </ol>
 
-§ 2º The primary advantage of deterministic signatures is **security**: many historical vulnerabilities in stochastic signatures arose from flawed random number generators (e.g., the PlayStation 3 ECDSA nonce reuse attack, the Android Bitcoin vulnerability).
+§ 2º The primary advantage of deterministic signatures is **security**: many historical vulnerabilities in stochastic signatures arose from flawed random number generators.
 
 § 3º The approved deterministic signature schemes in edgetk are:
 
