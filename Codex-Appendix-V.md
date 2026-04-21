@@ -138,7 +138,7 @@
 
 **Art. 6º** The following comparative guidelines shall inform the selection between deterministic and stochastic signature schemes in edgetk.
 
-| Criterion | Deterministic (Ed25519, Ed448) | Stochastic (ECDSA, RSA-PSS, BLS) |
+| Criterion | Deterministic (Ed25519, Ed448) | Stochastic (ECDSA, SM2, GOST) |
 |-----------|-------------------------------|----------------------------------|
 | Randomness requirement | None | CSPRNG required |
 | Signature reproducibility | Same message → same signature | Same message → different signatures |
