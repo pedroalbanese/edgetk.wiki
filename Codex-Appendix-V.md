@@ -149,9 +149,108 @@
 
 ---
 
-### CHAPTER IV — POST-QUANTUM DIGITAL SIGNATURES
+### CHAPTER IV — IDENTITY-BASED SIGNATURES (IBS)
 
-**Art. 7º** Post-quantum digital signatures are cryptographic schemes designed to remain secure against attacks from both classical and quantum computers, specifically against Shor's algorithm and Grover's algorithm.
+**Art. 7º** Identity-Based Signatures (IBS) are digital signature schemes in which the signer's public key is derived directly from an identity string (e.g., email address, username, or digital identifier), eliminating the need for certificate authorities and public key directories.
+
+§ 1º IBS is the signature analogue of Identity-Based Encryption (IBE), sharing the same key management infrastructure:
+
+<ol type="I">
+  <li>a trusted Private Key Generator (PKG) holds a master secret key;</li>
+  <li>users obtain private keys from the PKG corresponding to their identity;</li>
+  <li>any verifier can verify a signature using only the signer's identity and the system public parameters.</li>
+</ol>
+
+§ 2º IBS provides the following guarantees:
+
+<ol type="I">
+  <li>authenticity of the signer, as only the holder of the private key corresponding to the identity can produce valid signatures;</li>
+  <li>integrity of the signed message;</li>
+  <li>implicit certificate-less key management, reducing infrastructure complexity.</li>
+</ol>
+
+§ 3º IBS schemes are classified as **stochastic**, requiring random nonces in the signature generation process, as they typically rely on randomized constructions for security.
+
+---
+
+#### SECTION I — APPROVED IBS SCHEMES
+
+**Art. 8º** The following Identity-Based Signature schemes are approved for use in edgetk.
+
+§ 1º **Hess IBS (Florian Hess, 2003)** :
+
+<ol type="I">
+  <li>based on bilinear pairings (Weil or Tate pairing);</li>
+  <li>provides short signatures and efficient verification;</li>
+  <li>stochastic signature scheme requiring random nonces;</li>
+  <li>approved for general-purpose IBS deployments.</li>
+</ol>
+
+§ 2º **Cha–Cheon IBS (Jae Choon Cha and Jung Hee Cheon, 2003)** :
+
+<ol type="I">
+  <li>based on the Gap Diffie-Hellman (GDH) groups;</li>
+  <li>offers a simpler construction than Hess IBS;</li>
+  <li>stochastic signature scheme requiring random nonces;</li>
+  <li>approved for applications requiring compatibility with Cha–Cheon IBE systems.</li>
+</ol>
+
+§ 3º **Barreto et al. IBS (Paulo S. L. M. Barreto, Benoît Libert, Noel McCullagh, Jean-Jacques Quisquater, 2005)** :
+
+<ol type="I">
+  <li>based on bilinear pairings with optimized efficiency;</li>
+  <li>provides shorter signatures than earlier schemes;</li>
+  <li>stochastic signature scheme requiring random nonces;</li>
+  <li>approved for high-performance IBS deployments.</li>
+</ol>
+
+§ 4º **Sakai–Kasahara IBS (Ryuichi Sakai and Masao Kasahara, 2003)** :
+
+<ol type="I">
+  <li>based on the Sakai–Kasahara IBE framework;</li>
+  <li>provides efficient key extraction and signature generation;</li>
+  <li>stochastic signature scheme requiring random nonces;</li>
+  <li>approved for deployments already using Sakai–Kasahara IBE.</li>
+</ol>
+
+---
+
+#### SECTION II — IBS SECURITY REQUIREMENTS
+
+**Art. 9º** The secure operation of IBS within edgetk depends on the following mandatory requirements.
+
+§ 1º The PKG master secret key shall be protected with the same security level as the master secret in IBE systems, as defined in Appendix II.
+
+§ 2º All IBS schemes require bilinear pairings; implementations shall use constant-time pairing operations to mitigate side-channel attacks.
+
+§ 3º Identity strings shall be canonicalized before hashing to prevent equivalence attacks (e.g., "user@example.com" vs "User@example.com").
+
+§ 4º Revoked identities shall be published in the identity status directory (Appendix II, Art. 6º) and signatures from revoked identities shall be rejected.
+
+---
+
+#### SECTION III — COMPARISON WITH TRADITIONAL SIGNATURES
+
+**Art. 10º** The following comparative guidelines inform the selection between IBS and traditional certificate-based signatures.
+
+| Criterion | IBS | Traditional (Ed25519, ECDSA) |
+|-----------|-----|------------------------------|
+| Public key distribution | Identity string (no certificate) | Certificate or out-of-band |
+| PKI infrastructure | PKG required | CA and certificate management |
+| Key revocation | Identity directory | CRL or OCSP |
+| Key escrow | PKG can derive all private keys | No escrow by design |
+| Non-repudiation | Limited (PKG can forge) | Full (private key under user control) |
+| Best suited for | Closed systems, email, IoT | Open systems, general-purpose |
+
+§ 1º IBS is recommended for closed ecosystems where trust in the PKG is acceptable (e.g., enterprise email, military communications, IoT fleets).
+
+§ 2º Traditional signatures are recommended for open systems where non-repudiation and absence of key escrow are required (e.g., public blockchain, software signing, legal documents).
+
+---
+
+### CHAPTER V — POST-QUANTUM DIGITAL SIGNATURES
+
+**Art. 11º** Post-quantum digital signatures are cryptographic schemes designed to remain secure against attacks from both classical and quantum computers, specifically against Shor's algorithm and Grover's algorithm.
 
 § 1º Quantum computers pose a significant threat to classical and modern signature schemes:
 
@@ -174,7 +273,7 @@
 
 #### SECTION I — APPROVED POST-QUANTUM SIGNATURE SCHEMES
 
-**Art. 8º** The following post-quantum signature schemes are approved for use in edgetk, based on the NIST Post-Quantum Cryptography Standardization project outcomes.
+**Art. 12º** The following post-quantum signature schemes are approved for use in edgetk, based on the NIST Post-Quantum Cryptography Standardization project outcomes.
 
 § 1º **ML-DSA (Module-Lattice Digital Signature Algorithm, formerly Dilithium)** :
 
@@ -210,7 +309,7 @@
 
 #### SECTION II — HYBRID AND MIGRATION STRATEGIES
 
-**Art. 9º** For the transition period to post-quantum cryptography, edgetk shall support hybrid signature modes.
+**Art. 13º** For the transition period to post-quantum cryptography, edgetk shall support hybrid signature modes.
 
 § 1º A hybrid signature is defined as a combination of a classical/modern signature and a post-quantum signature applied to the same message.
 
@@ -234,9 +333,9 @@
 
 ---
 
-### CHAPTER V — COMPARATIVE GUIDELINES
+### CHAPTER VI — COMPARATIVE GUIDELINES
 
-**Art. 10º** The selection of the appropriate digital signature scheme in edgetk shall follow these normative guidelines.
+**Art. 14º** The selection of the appropriate digital signature scheme in edgetk shall follow these normative guidelines.
 
 § 1º **Default recommendation**:
 
@@ -267,9 +366,9 @@
 
 ---
 
-### CHAPTER VI — SECURITY REQUIREMENTS
+### CHAPTER VII — SECURITY REQUIREMENTS
 
-**Art. 11º** The secure operation of digital signatures within edgetk depends on the following mandatory requirements.
+**Art. 15º** The secure operation of digital signatures within edgetk depends on the following mandatory requirements.
 
 § 1º **For all signature schemes**:
 
@@ -296,9 +395,9 @@
 
 ---
 
-### CHAPTER VII — PROHIBITED AND DEPRECATED SCHEMES
+### CHAPTER VIII — PROHIBITED AND DEPRECATED SCHEMES
 
-**Art. 12º** The following signature schemes are expressly prohibited or deprecated in edgetk.
+**Art. 16º** The following signature schemes are expressly prohibited or deprecated in edgetk.
 
 § 1º **Prohibited schemes**:
 
@@ -319,12 +418,12 @@
 
 ---
 
-### CHAPTER VIII — FINAL PROVISIONS
+### CHAPTER IX — FINAL PROVISIONS
 
-**Art. 13º** This Appendix may be extended to include additional digital signature schemes, including new post-quantum candidates, threshold signature variants, and ring signatures, provided they conform to the classification framework established in this Appendix and the General Codex.
+**Art. 17º** This Appendix may be extended to include additional digital signature schemes, including new post-quantum candidates, threshold signature variants, and ring signatures, provided they conform to the classification framework established in this Appendix and the General Codex.
 
-§ 1º Future extensions may include schemes such as XMSS, LMS (stateful hash-based signatures), and additional NIST PQC finalists.
+§ 1º Future extensions may include schemes such as XMSS, and additional NIST PQC finalists.
 
 § 2º Any proposed addition shall demonstrate resistance to known cryptanalytic attacks and provide clear security, performance, and implementation trade-offs.
 
-**Art. 14º** This Appendix enters into force upon its publication as part of the EDGE Toolkit Normative Codex.
+**Art. 18º** This Appendix enters into force upon its publication as part of the EDGE Toolkit Normative Codex.
