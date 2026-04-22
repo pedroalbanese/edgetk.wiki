@@ -39,7 +39,7 @@
 
 ### CHAPTER III — CLASSICAL ASYMMETRIC ENCRYPTION
 
-**Art. 3º** Classical asymmetric encryption schemes are based on the hardness of the discrete logarithm problem in multiplicative groups of finite fields.
+**Art. 3º** Classical asymmetric encryption schemes are based on the hardness of the integer factorization problem (RSA) or the discrete logarithm problem in multiplicative groups of finite fields (ElGamal).
 
 § 1º Classical asymmetric encryption is characterized by:
 
@@ -49,7 +49,9 @@
   <li>historical significance as the first practical public-key encryption schemes.</li>
 </ol>
 
-§ 2º **ElGamal encryption** (Tahir ElGamal, 1985) is a classical asymmetric encryption scheme based on the Diffie-Hellman framework. ElGamal is **deprecated** in edgetk for new deployments, except for legacy compatibility. Minimum parameters: 2048-bit prime modulus with a 256-bit subgroup.
+§ 2º **RSA (Rivest–Shamir–Adleman, 1978)** is a classical asymmetric encryption scheme based on the hardness of integer factorization. RSA is **deprecated** in edgetk for new deployments, except for legacy compatibility. Minimum parameters: 2048-bit modulus; 3072-bit or 4096-bit recommended for new deployments when legacy compatibility is required.
+
+§ 3º **ElGamal encryption** (Tahir ElGamal, 1985) is a classical asymmetric encryption scheme based on the Diffie-Hellman framework. ElGamal is **deprecated** in edgetk for new deployments, except for legacy compatibility. Minimum parameters: 2048-bit prime modulus with a 256-bit subgroup.
 
 ---
 
