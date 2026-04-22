@@ -180,7 +180,7 @@
 § 1º **Hess IBS (Florian Hess, 2003)** :
 
 <ol type="I">
-  <li>based on bilinear pairings (Weil or Tate pairing);</li>
+  <li>based on bilinear pairings (BLS12-381 pairing);</li>
   <li>provides short signatures and efficient verification;</li>
   <li>stochastic signature scheme requiring random nonces;</li>
   <li>approved for general-purpose IBS deployments.</li>
