@@ -353,8 +353,21 @@
 
 ---
 
-### CHAPTER V — FINAL PROVISIONS
+### CHAPTER V — KEY SIZES
+**Art. 16º** **Bit-length Equivalence**
 
-**Art. 16º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
+    | Symmetric Key Size  | RSA and EG Key Size   | ECC Key Size   | 
+    |:-------------------:|:---------------------:|:--------------:| 
+    | 80                  | 1024                  | 160            | 
+    | 112                 | 2048                  | 224            | 
+    | 128                 | 3072                  | 256            | 
+    | 192                 | 7680                  | 384            | 
+    | 256                 | 15360                 | 512            |  
+
+---
+
+### CHAPTER VI — FINAL PROVISIONS
+
+**Art. 17º** This normative structure may be extended to include additional cryptographic primitives, provided that they conform to the classification framework established in this Codex.
 
 § 1º Future extensions may include hybrid cryptographic systems, threat models, implementation guidelines, and key management policies.
