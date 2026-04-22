@@ -175,42 +175,13 @@
 
 #### SECTION I — APPROVED IBS SCHEMES
 
-**Art. 8º** The following Identity-Based Signature schemes are approved for use in edgetk.
-
-§ 1º **Hess IBS (Florian Hess, 2003)** :
+**Art. 8º** The following Identity-Based Signature schemes are approved for use in edgetk:
 
 <ol type="I">
-  <li>based on bilinear pairings (BLS12-381 pairing);</li>
-  <li>provides short signatures and efficient verification;</li>
-  <li>stochastic signature scheme requiring random nonces;</li>
-  <li>approved for general-purpose IBS deployments.</li>
-</ol>
-
-§ 2º **Cha–Cheon IBS (Jae Choon Cha and Jung Hee Cheon, 2003)** :
-
-<ol type="I">
-  <li>based on the Gap Diffie-Hellman (GDH) groups;</li>
-  <li>offers a simpler construction than Hess IBS;</li>
-  <li>stochastic signature scheme requiring random nonces;</li>
-  <li>approved for applications requiring compatibility with Cha–Cheon IBE systems.</li>
-</ol>
-
-§ 3º **Barreto et al. IBS (Paulo S. L. M. Barreto, Benoît Libert, Noel McCullagh, Jean-Jacques Quisquater, 2005)** :
-
-<ol type="I">
-  <li>based on bilinear pairings with optimized efficiency;</li>
-  <li>provides shorter signatures than earlier schemes;</li>
-  <li>stochastic signature scheme requiring random nonces;</li>
-  <li>approved for high-performance IBS deployments.</li>
-</ol>
-
-§ 4º **SM9 (Chinese National Standard GM/T 0044-2016)** :
-
-<ol type="I">
-  <li>an Identity-Based Cryptographic standard established by the Chinese government, covering both encryption and signatures;</li>
-  <li>based on bilinear pairings on elliptic curves;</li>
-  <li>stochastic signature scheme requiring random nonces;</li>
-  <li>approved for deployments requiring compliance with Chinese IBS standards, using the SM3 hash function and recommended pairing-friendly curves.</li>
+  <li><strong>Hess IBS (Florian Hess, 2003)</strong>: based on bilinear pairings (BLS12-381 pairing); provides short signatures and efficient verification; stochastic signature scheme requiring random nonces; approved for general-purpose IBS deployments;</li>
+  <li><strong>Cha–Cheon IBS (Jae Choon Cha and Jung Hee Cheon, 2003)</strong>: based on the Gap Diffie-Hellman (GDH) groups; offers a simpler construction than Hess IBS; stochastic signature scheme requiring random nonces; approved for applications requiring compatibility with Cha–Cheon IBE systems;</li>
+  <li><strong>Barreto et al. IBS (Paulo S. L. M. Barreto, Benoît Libert, Noel McCullagh, Jean-Jacques Quisquater, 2005)</strong>: based on bilinear pairings with optimized efficiency; provides shorter signatures than earlier schemes; stochastic signature scheme requiring random nonces; approved for high-performance IBS deployments;</li>
+  <li><strong>SM9 (Chinese National Standard GM/T 0044-2016)</strong>: an Identity-Based Cryptographic standard established by the Chinese government, covering both encryption and signatures; based on bilinear pairings on elliptic curves; stochastic signature scheme requiring random nonces; approved for deployments requiring compliance with Chinese IBS standards, using the SM3 hash function and recommended pairing-friendly curves.</li>
 </ol>
 
 ---
@@ -273,36 +244,12 @@
 
 #### SECTION I — APPROVED POST-QUANTUM SIGNATURE SCHEMES
 
-**Art. 12º** The following post-quantum signature schemes are approved for use in edgetk, based on the NIST Post-Quantum Cryptography Standardization project outcomes.
-
-§ 1º **ML-DSA (Module-Lattice Digital Signature Algorithm, formerly Dilithium)** :
+**Art. 12º** The following post-quantum signature schemes are approved for use in edgetk, based on the NIST Post-Quantum Cryptography Standardization project outcomes:
 
 <ol type="I">
-  <li>based on the hardness of the Module Learning with Errors (MLWE) problem;</li>
-  <li>provides strong security guarantees with efficient signing and verification;</li>
-  <li>features relatively compact signatures (2-3 KB) and moderate key sizes;</li>
-  <li>approved as the primary lattice-based signature scheme in edgetk;</li>
-  <li>available in deterministic and stochastic variants; deterministic recommended.</li>
-</ol>
-
-§ 2º **LMS (Leighton-Micali Signature)** :
-
-<ol type="I">
-  <li>a stateful hash-based signature scheme standardized in RFC 8554;</li>
-  <li>based solely on cryptographic hash functions, with no number-theoretic assumptions;</li>
-  <li>provides post-quantum security with well-understood security proofs;</li>
-  <li>requires careful state management: each private key shall be used exactly once to prevent security loss;</li>
-  <li>approved for applications where stateful signatures can be safely managed, such as firmware signing and code signing.</li>
-</ol>
-
-§ 3º **SLH-DSA (Stateless Hash-Based Digital Signature Algorithm, formerly SPHINCS+)** :
-
-<ol type="I">
-  <li>based on cryptographic hash functions (no number-theoretic assumptions);</li>
-  <li>provides the strongest security guarantees among post-quantum schemes;</li>
-  <li>stateless, unlike older hash-based schemes (e.g., XMSS, LMS);</li>
-  <li>features larger signatures (8-40 KB) and slower performance;</li>
-  <li>approved for high-security applications where signature size is not constrained.</li>
+  <li><strong>ML-DSA (Module-Lattice Digital Signature Algorithm, formerly Dilithium)</strong>: based on the hardness of the Module Learning with Errors (MLWE) problem; provides strong security guarantees with efficient signing and verification; features relatively compact signatures (2-3 KB) and moderate key sizes; approved as the primary lattice-based signature scheme in edgetk; available in deterministic and stochastic variants; deterministic recommended;</li>
+  <li><strong>LMS (Leighton-Micali Signature)</strong>: a stateful hash-based signature scheme standardized in RFC 8554; based solely on cryptographic hash functions, with no number-theoretic assumptions; provides post-quantum security with well-understood security proofs; requires careful state management: each private key shall be used exactly once to prevent security loss; approved for applications where stateful signatures can be safely managed, such as firmware signing and code signing;</li>
+  <li><strong>SLH-DSA (Stateless Hash-Based Digital Signature Algorithm, formerly SPHINCS+)</strong>: based on cryptographic hash functions (no number-theoretic assumptions); provides the strongest security guarantees among post-quantum schemes; stateless, unlike older hash-based schemes (e.g., XMSS, LMS); features larger signatures (8-40 KB) and slower performance; approved for high-security applications where signature size is not constrained.</li>
 </ol>
 
 ---
