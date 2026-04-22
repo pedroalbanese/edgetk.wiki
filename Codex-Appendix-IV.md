@@ -48,42 +48,15 @@
 
 #### SECTION I — APPROVED HASH FUNCTIONS
 
-**Art. 3º** The following cryptographic hash functions are approved for use in edgetk.
-
-§ 1º **SHA-256**:
+**Art. 3º** The following cryptographic hash functions are approved for use in edgetk:
 
 <ol type="I">
-  <li>produces a 256-bit (32-byte) digest;</li>
-  <li>part of the SHA-2 family standardized by NIST;</li>
-  <li>recommended for general-purpose hashing requiring 128 bits of collision resistance;</li>
-  <li>shall be used as the default hash function unless a specific use case requires alternatives.</li>
-</ol>
-
-§ 2º **SHA-512**:
-
-<ol type="I">
-  <li>produces a 512-bit (64-byte) digest;</li>
-  <li>provides 256 bits of collision resistance;</li>
-  <li>recommended for applications requiring higher security margins;</li>
-  <li>may be more efficient than SHA-256 on 64-bit architectures.</li>
-</ol>
-
-§ 3º **SHA-3 (Keccak)**:
-
-<ol type="I">
-  <li>available in output sizes of 224, 256, 384, and 512 bits;</li>
-  <li>based on the sponge construction, fundamentally different from SHA-2;</li>
-  <li>provides resistance against length extension attacks without additional precautions;</li>
-  <li>recommended for new designs where SHA-2 compatibility is not required.</li>
-</ol>
-
-§ 4º **BLAKE2**:
-
-<ol type="I">
-  <li>available as BLAKE2b (optimized for 64-bit platforms) and BLAKE2s (optimized for 8- to 32-bit platforms);</li>
-  <li>provides performance superior to SHA-2 and SHA-3 in software implementations;</li>
-  <li>supports keyed hashing (directly functioning as a MAC);</li>
-  <li>includes built-in salt and personalization features.</li>
+  <li><strong>SHA-256</strong>: produces a 256-bit (32-byte) digest; part of the SHA-2 family standardized by NIST; recommended for general-purpose hashing requiring 128 bits of collision resistance; shall be used as the default hash function unless a specific use case requires alternatives;</li>
+  <li><strong>SHA-512</strong>: produces a 512-bit (64-byte) digest; provides 256 bits of collision resistance; recommended for applications requiring higher security margins; may be more efficient than SHA-256 on 64-bit architectures;</li>
+  <li><strong>SHA-3 (Keccak)</strong>: available in output sizes of 224, 256, 384, and 512 bits; based on the sponge construction, fundamentally different from SHA-2; provides resistance against length extension attacks without additional precautions; recommended for new designs where SHA-2 compatibility is not required;</li>
+  <li><strong>BLAKE2</strong>: available as BLAKE2b (optimized for 64-bit platforms) and BLAKE2s (optimized for 8- to 32-bit platforms); provides performance superior to SHA-2 and SHA-3 in software implementations; supports keyed hashing (directly functioning as a MAC); includes built-in salt and personalization features;</li>
+  <li><strong>Streebog (GOST R 34.11-2012)</strong>: Russian cryptographic hash function standard; available in two output sizes: 256 bits and 512 bits; based on the Streebog compression function which uses a 512-bit block cipher; approved for deployments requiring compliance with Russian cryptographic standards;</li>
+  <li><strong>SM3 (Chinese National Standard GM/T 0004-2012)</strong>: Chinese cryptographic hash function standard; produces a 256-bit digest; based on a Merkle-Damgård construction with message padding and compression function; approved for deployments requiring compliance with Chinese cryptographic standards, used in conjunction with SM2 signatures and SM4 encryption.</li>
 </ol>
 
 ---
@@ -133,41 +106,13 @@
 
 #### SECTION I — APPROVED MAC CONSTRUCTIONS
 
-**Art. 6º** The following MAC constructions are approved for use in edgetk.
-
-§ 1º **HMAC (Hash-based Message Authentication Code)**:
+**Art. 6º** The following MAC constructions are approved for use in edgetk:
 
 <ol type="I">
-  <li>constructed from a cryptographic hash function and a secret key;</li>
-  <li>security reduces to the properties of the underlying hash function;</li>
-  <li>approved combinations: HMAC-SHA-256 and HMAC-SHA-512;</li>
-  <li>shall be used with keys of at least the output size of the underlying hash function.</li>
-</ol>
-
-§ 2º **CMAC (Cipher-based Message Authentication Code)**:
-
-<ol type="I">
-  <li>based on a block cipher, operating in a mode similar to CBC-MAC but with improved security for variable-length messages;</li>
-  <li>uses the same block cipher keying material as the associated encryption operation when applicable;</li>
-  <li>approved for use with AES as the underlying block cipher (AES-CMAC);</li>
-  <li>provides authentication without requiring a hash function, suitable for hardware-constrained environments.</li>
-</ol>
-
-§ 3º **BLAKE2 as a keyed hash**:
-
-<ol type="I">
-  <li>BLAKE2 directly supports keyed operation without requiring the HMAC construction;</li>
-  <li>provides higher performance than HMAC for the same security level;</li>
-  <li>shall be used with keys of at least 128 bits for BLAKE2s and 256 bits for BLAKE2b.</li>
-</ol>
-
-§ 4º **Poly1305**:
-
-<ol type="I">
-  <li>a high-speed polynomial-based MAC designed for software implementation;</li>
-  <li>requires a uniformly random 256-bit key;</li>
-  <li>typically combined with ChaCha20 as part of ChaCha20-Poly1305 AEAD;</li>
-  <li>may be used as a standalone MAC when appropriate keying material is available.</li>
+  <li><strong>HMAC (Hash-based Message Authentication Code)</strong>: constructed from a cryptographic hash function and a secret key; security reduces to the properties of the underlying hash function; approved combinations: HMAC-SHA-256 and HMAC-SHA-512; shall be used with keys of at least the output size of the underlying hash function;</li>
+  <li><strong>CMAC (Cipher-based Message Authentication Code)</strong>: based on a block cipher, operating in a mode similar to CBC-MAC but with improved security for variable-length messages; uses the same block cipher keying material as the associated encryption operation when applicable; approved for use with AES as the underlying block cipher (AES-CMAC); provides authentication without requiring a hash function, suitable for hardware-constrained environments;</li>
+  <li><strong>BLAKE2 as a keyed hash</strong>: BLAKE2 directly supports keyed operation without requiring the HMAC construction; provides higher performance than HMAC for the same security level; shall be used with keys of at least 128 bits for BLAKE2s and 256 bits for BLAKE2b;</li>
+  <li><strong>Poly1305</strong>: a high-speed polynomial-based MAC designed for software implementation; requires a uniformly random 256-bit key; typically combined with ChaCha20 as part of ChaCha20-Poly1305 AEAD; may be used as a standalone MAC when appropriate keying material is available.</li>
 </ol>
 
 ---
@@ -209,33 +154,12 @@
 
 #### SECTION I — APPROVED KDFs FOR KEY EXPANSION
 
-**Art. 9º** The following KDFs for key expansion are approved for use in edgetk.
-
-§ 1º **HKDF (HMAC-based Key Derivation Function)**:
+**Art. 9º** The following KDFs for key expansion are approved for use in edgetk:
 
 <ol type="I">
-  <li>defined in RFC 5869, based on HMAC;</li>
-  <li>consists of an extract phase (concentrating input entropy) and an expand phase (generating output keys);</li>
-  <li>approved with HMAC-SHA-256 and HMAC-SHA-512 as underlying primitives;</li>
-  <li>recommended for deriving keys from Diffie-Hellman shared secrets and other high-entropy sources.</li>
-</ol>
-
-§ 2º **Lyra2**:
-
-<ol type="I">
-  <li>a password-based key derivation function (PBKDF) designed for high memory hardness;</li>
-  <li>provides resistance against GPU, FPGA, and ASIC brute-force attacks;</li>
-  <li>supports configurable parameters for time cost, memory cost, and parallelism;</li>
-  <li>approved for deriving cryptographic keys from both high-entropy secrets and passwords.</li>
-</ol>
-
-§ 3º **BLAKE3 as KDF**:
-
-<ol type="I">
-  <li>a cryptographic hash function with built-in keyed mode and extendable output (XOF);</li>
-  <li>provides significantly higher performance than BLAKE2 and SHA-3 in software;</li>
-  <li>supports arbitrary output length and parallelizable tree hashing;</li>
-  <li>approved for use in edgetk as a high-performance KDF alternative for key expansion from high-entropy secrets.</li>
+  <li><strong>HKDF (HMAC-based Key Derivation Function)</strong>: defined in RFC 5869, based on HMAC; consists of an extract phase (concentrating input entropy) and an expand phase (generating output keys); approved with HMAC-SHA-256 and HMAC-SHA-512 as underlying primitives; recommended for deriving keys from Diffie-Hellman shared secrets and other high-entropy sources;</li>
+  <li><strong>Lyra2</strong>: a password-based key derivation function (PBKDF) designed for high memory hardness; provides resistance against GPU, FPGA, and ASIC brute-force attacks; supports configurable parameters for time cost, memory cost, and parallelism; approved for deriving cryptographic keys from both high-entropy secrets and passwords;</li>
+  <li><strong>BLAKE3 as KDF</strong>: a cryptographic hash function with built-in keyed mode and extendable output (XOF); provides significantly higher performance than BLAKE2 and SHA-3 in software; supports arbitrary output length and parallelizable tree hashing; approved for use in edgetk as a high-performance KDF alternative for key expansion from high-entropy secrets.</li>
 </ol>
 
 ---
@@ -271,36 +195,12 @@
 
 #### SECTION I — APPROVED PASSWORD HASHING SCHEMES
 
-**Art. 11º** The following password hashing schemes are approved for use in edgetk.
-
-§ 1º **Argon2**:
+**Art. 11º** The following password hashing schemes are approved for use in edgetk:
 
 <ol type="I">
-  <li>winner of the Password Hashing Competition (PHC);</li>
-  <li>available in three variants: Argon2d (resistant to GPU cracking), Argon2i (resistant to side-channel attacks), and Argon2id (combined approach);</li>
-  <li>Argon2id shall be the default choice for password hashing;</li>
-  <li>provides configurable parameters: memory size (m), number of iterations (t), and degree of parallelism (p);</li>
-  <li>minimum parameters: memory of 64 MB, 3 iterations, parallelism of 1 for interactive systems; higher values are recommended for offline storage.</li>
-</ol>
-
-§ 2º **Scrypt**:
-
-<ol type="I">
-  <li>a memory-hard password hashing function designed to resist large-scale hardware attacks;</li>
-  <li>requires configurable parameters: memory cost (N), block size (r), and parallelization factor (p);</li>
-  <li>includes a cryptographically random salt of at least 128 bits;</li>
-  <li>minimum memory cost (N) shall be 16384 (2¹⁴); block size (r) shall be 8; parallelization (p) shall be 1 for interactive systems;</li>
-  <li>recommended for environments requiring memory hardness where Argon2 is not available.</li>
-</ol>
-
-§ 3º **PBKDF2 (Password-Based Key Derivation Function 2)**:
-
-<ol type="I">
-  <li>defined in RFC 8018, based on HMAC;</li>
-  <li>provides configurable iteration count and output length;</li>
-  <li>not memory-hard, making it less resistant to GPU and ASIC attacks than Argon2;</li>
-  <li>approved only when Argon2 is unavailable; minimum iteration count shall be 600,000 for SHA-256;</li>
-  <li>shall be used with HMAC-SHA-256 or HMAC-SHA-512, never with SHA-1 or MD5.</li>
+  <li><strong>Argon2</strong>: winner of the Password Hashing Competition (PHC); available in three variants: Argon2d (resistant to GPU cracking), Argon2i (resistant to side-channel attacks), and Argon2id (combined approach); Argon2id shall be the default choice for password hashing; provides configurable parameters: memory size (m), number of iterations (t), and degree of parallelism (p); minimum parameters: memory of 64 MB, 3 iterations, parallelism of 1 for interactive systems; higher values are recommended for offline storage;</li>
+  <li><strong>Scrypt</strong>: a memory-hard password hashing function designed to resist large-scale hardware attacks; requires configurable parameters: memory cost (N), block size (r), and parallelization factor (p); includes a cryptographically random salt of at least 128 bits; minimum memory cost (N) shall be 16384 (2¹⁴); block size (r) shall be 8; parallelization (p) shall be 1 for interactive systems; recommended for environments requiring memory hardness where Argon2 is not available;</li>
+  <li><strong>PBKDF2 (Password-Based Key Derivation Function 2)</strong>: defined in RFC 8018, based on HMAC; provides configurable iteration count and output length; not memory-hard, making it less resistant to GPU and ASIC attacks than Argon2; approved only when Argon2 is unavailable; minimum iteration count shall be 600,000 for SHA-256; shall be used with HMAC-SHA-256 or HMAC-SHA-512, never with SHA-1 or MD5.</li>
 </ol>
 
 ---
