@@ -354,7 +354,8 @@
 ---
 
 ### CHAPTER V — KEY SIZES
-**Art. 16º** **Bit-length Equivalence**  
+**Art. 16º** Bit-length Equivalence.
+- **Bit-length Equivalence**  
   
     | Symmetric Key Size  | RSA and EG Key Size   | ECC Key Size   | 
     |:-------------------:|:---------------------:|:--------------:| 
