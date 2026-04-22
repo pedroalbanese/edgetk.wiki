@@ -117,6 +117,8 @@
   <li><strong>SM9 (Chinese National Standard GM/T 0044-2016)</strong>: an Identity-Based Cryptographic standard established by the Chinese government, covering both encryption and signatures; based on bilinear pairings; approved for deployments requiring compliance with Chinese IBE standards, using the SM3 hash function.</li>
 </ol>
 
+§ 8º-A All approved IBE schemes, in their basic form, achieve IND-ID-CPA (chosen plaintext security). To achieve IND-ID-CCA2 (chosen ciphertext security), the Fujisaki-Okamoto (FO) transformation shall be applied, as they convert a passively secure encryption scheme into an actively secure one in the random oracle model. The FO transformation is particularly suitable for IBE schemes due to their probabilistic encryption nature and the ability to re-encrypt during decryption for verification.
+
 ---
 
 ### CHAPTER VII — POST-QUANTUM KEY ENCAPSULATION (ML-KEM)
