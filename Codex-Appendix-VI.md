@@ -61,7 +61,7 @@
 
 § 1º **EC-ElGamal (Elliptic Curve ElGamal)** is the elliptic curve variant of ElGamal encryption. EC-ElGamal is **deprecated** in edgetk for general-purpose use, as direct encryption on elliptic curves is less common than hybrid encryption via ECDH + KDF + AEAD.
 
-§ 2º **SM2 Asymmetric Encryption** is a public-key encryption scheme standardized by the Chinese government (GM/T 0003-2012), based on elliptic curve cryptography. SM2 encryption is a modern asymmetric encryption scheme that uses the same elliptic curve domain parameters as SM2 digital signatures. SM2 is **approved** for deployments requiring compliance with Chinese cryptographic standards, using the SM3 hash function and recommended curves such as sm2p256v1. For general-purpose use, hybrid encryption via X25519 + KDF + AEAD is preferred.
+§ 2º **SM2 Asymmetric Encryption** is a public-key encryption scheme standardized by the Chinese government (GM/T 0003-2012), based on elliptic curve cryptography. SM2 encryption is a modern asymmetric encryption scheme that uses the same elliptic curve domain parameters as SM2 digital signatures. SM2 is **approved** for deployments requiring compliance with Chinese cryptographic standards, using the SM3 hash function and recommended curves such as sm2p256v1.
 
 ---
 
