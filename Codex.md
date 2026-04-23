@@ -354,16 +354,18 @@
 ---
 
 ### CHAPTER V — KEY SIZES
-**Art. 16º** Bit-length Equivalence.
-- **Bit-length Equivalence**  
-  
-    | Symmetric Key Size  | RSA and EG Key Size   | ECC Key Size   | 
-    |:-------------------:|:---------------------:|:--------------:| 
-    | 80                  | 1024                  | 160            | 
-    | 112                 | 2048                  | 224            | 
-    | 128                 | 3072                  | 256            | 
-    | 192                 | 7680                  | 384            | 
-    | 256                 | 15360                 | 512            |  
+
+**Art. 16º** **Bit-length Equivalence** – The table below presents the correspondence between symmetric key sizes, RSA/ElGamal key sizes, and ECC key sizes for equivalent security levels:
+
+| Symmetric | RSA / EG | ECC |
+|:---------:|:--------:|:---:|
+|     80    |   1024   | 160 |
+|    112    |   2048   | 224 |
+|    128    |   3072   | 256 |
+|    192    |   7680   | 384 |
+|    256    |  15360   | 512 |
+
+§ 2º The relationship between hash functions and symmetric ciphers follows the principle that the security level of a hash function is half its output size. Thus, a 512-bit hash (such as SHA-512 or BLAKE2b) provides 256 bits of collision security, equivalent to a symmetric cipher with a 256-bit key (such as AES-256). A 256-bit hash provides 128 bits of collision security, equivalent to AES-128. A 384-bit hash provides 192 bits of collision security, equivalent to AES-192. This relationship is fundamental for parameter selection in hybrid systems that combine hashing and symmetric cryptography.
   
 ---
 
