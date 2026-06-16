@@ -234,3 +234,158 @@ Future expansions of the edgetk Wiki may include:
 - Detailed API documentation and usage examples
 - Common pitfalls and misuse patterns in cryptographic implementations
 - Key management strategies, including generation, storage, rotation, and derivation
+
+# Acronym Dictionary
+
+| Abbreviation | Definition |
+| :--- | :--- |
+| 3GPP | 3rd Generation Partnership Project |
+| AAD | Additional Authenticated Data |
+| AE | Authenticated Encryption |
+| AEAD | Authenticated Encryption with Associated Data |
+| AES | Advanced Encryption Standard |
+| ANSSI | Agence Nationale de la Sécurité des Systèmes d'Information |
+| API | Application Programming Interface |
+| ASIC | Application-Specific Integrated Circuit |
+| ASN.1 | Abstract Syntax Notation One |
+| BIP | Bitcoin Improvement Proposal |
+| BLS | Boneh-Lynn-Shacham Signature or Barreto-Lynn-Scott Curves |
+| BN | Barreto-Naehrig Curve |
+| BR | Barreto et al. Scheme |
+| BSD | Berkeley Software Distribution |
+| BSI | Bundesamt für Sicherheit in der Informationstechnik |
+| CA | Certificate Authority (PKI) |
+| CBC | Cipher Block Chaining Mode |
+| CC | Cha-Cheon Scheme |
+| CCM | Counter with CBC-MAC |
+| CFB | Cipher Feedback Mode |
+| CLI | Command-Line Interface |
+| CMAC | Cipher-based Message Authentication Code |
+| COSIC | Computer Security and Industrial Cryptography |
+| CPU | Central Processing Unit |
+| CRL | Certificate Revocation List |
+| CSR | Certificate Signing Request |
+| CSPRNG | Cryptographically Secure Pseudo-Random Number Generator |
+| CTR | Counter Mode |
+| DER | Distinguished Encoding Rules |
+| DOI | Digital Object Identifier |
+| DoS | Denial of Service |
+| DSTU | Derzhavniy Standart Ukrayini |
+| DTLS | Datagram Transport Layer Security |
+| EAX | Encrypt-Authenticate-Translate |
+| ECB | Electronic Codebook Mode |
+| ECDH | Elliptic Curve Diffie-Hellman |
+| ECDSA | Elliptic Curve Digital Signature Algorithm |
+| EDGE | Encrypted Data Gateway Engine |
+| EdDSA | Edwards-curve Digital Signature Algorithm |
+| ESAT | Electronic Systems and Applications Technology |
+| eSTREAM | European Stream Cipher Project |
+| FIPS | Federal Information Processing Standard |
+| FO | Fujisaki-Okamoto Transform |
+| FPGA | Field-Programmable Gate Array |
+| FSB | Federal Security Service |
+| FSTEC | Federal Service for Technical and Export Control |
+| G1 | Cyclic Subgroup in Pairing-Based Cryptography |
+| G2 | Cyclic Subgroup in Pairing-Based Cryptography |
+| GB/T | Guobiao/TuiJian |
+| GCM | Galois/Counter Mode |
+| GG | Galindo-Garcia Scheme |
+| GH | GitHub |
+| GM/T | Guomi/TuiJian |
+| GMAC | Galois Message Authentication Code |
+| GOST | Gosudarstvenny Standart (Government Standard, Russia) |
+| GPU | Graphics Processing Unit |
+| GT | Target Group in Bilinear Pairing |
+| GUI | Graphical User Interface |
+| HID | Hierarchy Identifier |
+| HKDF | HMAC-based Key Derivation Function |
+| HMAC | Hash-based Message Authentication Code |
+| HW | Hardware |
+| IACR | International Association for Cryptologic Research |
+| IBE | Identity-based Encryption |
+| IBS | Identity-based Signatures |
+| ICP | Infraestrutura de Chaves Públicas Brasileira |
+| ID | Identifier |
+| IDE | Integrated Development Environment |
+| IEC | International Electrotechnical Commission |
+| IEEE | Institute of Electrical and Electronics Engineers |
+| IETF | Internet Engineering Task Force |
+| IGE | Infinite Garble Extension |
+| IKM | Input Keying Material |
+| IoT | Internet of Things |
+| IP | Internet Protocol |
+| ISC | Internet Systems Consortium |
+| ISO | International Organization for Standardization |
+| ITI | Instituto Nacional de Tecnologia da Informação |
+| KAT | Known Answer Test |
+| KDF | Key Derivation Function |
+| KGA | Key Generation Authority |
+| KISA | Korea Internet & Security Agency |
+| KMS | Key Management System |
+| KS X | Korean Standard X |
+| LMS | Leighton-Micali Signature |
+| LNCS | Lecture Notes in Computer Science |
+| LWC | Lightweight Cryptography |
+| LWE | Learning With Errors |
+| MAC | Message Authentication Code |
+| MGM | Multilinear Galois Mode |
+| ML-DSA | Module-Lattice-Based Digital Signature Algorithm |
+| ML-KEM | Module-Lattice-Based Key Encapsulation Mechanism |
+| NCA | National Cybersecurity Authority |
+| NIST | National Institute of Standards and Technology |
+| NIZK | Non-Interactive Zero-Knowledge Proof |
+| NUMS | Nothing Up My Sleeve |
+| OCB | Offset Codebook |
+| OFB | Output Feedback Mode |
+| OID | Object Identifier |
+| OKM | Output Keying Material |
+| PBC | Pairing-based Cryptography |
+| PBKDF2 | Password-Based Key Derivation Function 2 |
+| PEM | Privacy-Enhanced Mail |
+| PHC | Password Hashing Competition |
+| PHS | Password-Hashing Scheme |
+| PKC | Public Key Cryptography |
+| PKCS | Public-Key Cryptography Standards |
+| PKG | Private Key Generator (IBE) |
+| PKI | Public Key Infrastructure |
+| PMAC | Parallelizable Message Authentication Code |
+| PoS | Proof of Stake |
+| PoW | Proof of Work |
+| PPS | Public Parameter Server (IBE) |
+| PQC | Post-Quantum Cryptography |
+| PRK | Pseudo-Random Key |
+| PRNG | Pseudo-Random Number Generator |
+| RA | Registration Authority |
+| RAM | Random Access Memory |
+| RFC | Request for Comments |
+| RNG | Random Number Generator |
+| RSA | Rivest-Shamir-Adleman |
+| SAC | Selected Areas in Cryptography |
+| SBRC | Simpósio Brasileiro de Redes de Computadores |
+| SCA | State Cryptography Administration |
+| SDK | Software Development Kit |
+| SHA | Secure Hash Algorithm |
+| SIV | Synthetic Initialization Vector |
+| SLH-DSA | Stateless Hash-Based Digital Signature Algorithm |
+| SM | ShangMi Scheme |
+| SM2 | ShangMi 2 |
+| SM3 | ShangMi 3 |
+| SM4 | ShangMi 4 |
+| SM9 | ShangMi 9 |
+| SPN | Substitution-Permutation Network |
+| STB | Standart Tekhnicheskikh Byuro (Belarus) |
+| SVP | Shortest Vector Problem |
+| SW | Software |
+| TBC | Tweakable Block Cipher |
+| TCP | Transmission Control Protocol |
+| TLCP | Transport Layer Cryptography Protocol |
+| TLS | Transport Layer Security |
+| TTA | Telecommunications Technology Association |
+| TTAK | TTA Korean Standard |
+| TTAS | Telecommunications Technology Association Standard |
+| VKO | Vyrabotka Kliucha Obshchego (Secret Key Agreement) |
+| VMAC | Variable Message Authentication Code |
+| XOF | Extendable Output Function |
+| XOR | Exclusive OR |
+| ZKP | Zero-Knowledge Proof |
+| ZUC | Zu Chongzhi Cipher |
